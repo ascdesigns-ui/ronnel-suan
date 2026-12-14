@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ronnel Suan, Technical Lead</title>
+<meta name="description" content="Ronnel Suan is a technical lead and hands-on software engineer in Makati City, Philippines, with 8+ years in full-stack development, solution architecture and engineering leadership.">
+<meta name="theme-color" content="#89927D">
+<meta property="og:title" content="Ronnel Suan, Technical Lead">
+<meta property="og:description" content="Full-stack development, solution architecture and AI-assisted engineering.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23393C32'/%3E%3Cpath d='M8 9h7v6H8zM17 17h7v6h-7zM11.500 15v5H17' fill='none' stroke='%23EAE3D7' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="hero-band" id="top">
+  <header class="wrap site-header">
+    <a class="name" href="#top">Ronnel Suan</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="wrap hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title">Technical lead who asks how it should work, then helps build it.</h1>
+      <p class="lead">I’m Ronnel Suan, a hands-on software engineer with 8+ years in full-stack development, solution architecture and engineering leadership.</p>
+      <div class="actions">
+        <a class="btn" href="#work">See my work</a>
+        <a class="btn btn-line" href="assets/Ronnel-Suan-CV.pdf" download>Download CV (PDF)</a>
+      </div>
+    </div>
+    <img class="portrait" src="assets/ronnel-suan.jpg" width="600" height="618" alt="Ronnel Suan, arms folded, wearing glasses and an embroidered barong" fetchpriority="high">
+  </section>
+</div>
+
+<main id="main" tabindex="-1">
+
+<section id="work" aria-labelledby="work-title">
+  <div class="wrap section-head">
+    <h2 id="work-title">Four systems and the questions behind them</h2>
+    <p>Each diagram is a simplified view. Choose a step to see which parts of the system it touches.</p>
+  </div>
+
+  <article class="project project-dark">
+    <div class="wrap project-grid">
+      <div class="project-copy">
+        <h3>How do you change who holds the keys and keep every balance right?</h3>
+        <p class="project-name"><strong>PLUX</strong> Digital asset wallet and financial technology platform. Ongoing.</p>
+        <p>I lead the technical architecture and work hands-on in the backend, covering deposits, withdrawals, portfolio management, financial accounting and earning products.</p>
+        <p>We are moving from traditional custodial infrastructure to Multi-Party Computation (MPC), with the focus on transaction integrity, reconciliation and application-specific wallets.</p>
+        <p class="tech"><span class="vh">Technology: </span>NestJS, TypeScript, Bun, PostgreSQL, Prisma, Cobo, MPC, PASETO, BullMQ, Redis, Docker, Codex</p>
+      </div>
+      <div class="project-visuals">
+        <div class="system" data-system>
+          <div class="lanes" aria-hidden="true">
+            <div class="lane"><span data-n="dep">Deposits</span><span data-n="wd">Withdrawals</span><span data-n="earn">Earning products</span></div>
+            <div class="lane"><span data-n="api">Backend API</span></div>
+            <div class="lane"><span data-n="queue">Job queue</span><span data-n="ledger">Ledger</span></div>
+            <div class="lane"><span data-n="recon">Reconciliation</span></div>
+            <div class="lane"><span data-n="cust">Custodial wallets</span><span data-n="mpc">MPC wallets</span></div>
+          </div>
+          <div class="trace">
+            <h4>Follow a deposit</h4>
+            <ol>
+              <li data-on="dep api">A deposit reaches the backend</li>
+              <li data-on="queue">A background job processes it</li>
+              <li data-on="ledger">The ledger records the movement</li>
+              <li data-on="recon ledger cust mpc">Reconciliation checks the ledger against the wallets</li>
+            </ol>
+          </div>
+        </div>
+        <!-- SCREENSHOT: replace this div with
+             <img class="shot" src="assets/projects/plux.webp" width="1600" height="1000" loading="lazy" alt="Describe the screen"> -->
+        <div class="shot shot-empty" hidden><p>PLUX screenshot<br>1600 × 1000</p></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="project">
+    <div class="wrap project-grid">
+      <div class="project-copy">
+        <h3>How much work can this team really take on?</h3>
+        <p class="project-name"><strong>AI Task Management</strong> Workforce and project management platform.</p>
+        <p>A multi-tenant platform that connects HRIS and Jira with specialized AI agents. They assess workload, estimate tasks, write acceptance criteria and analyze the end of the day.</p>
+        <p>The agents use tool-based reasoning, memory and embeddings, and return structured outputs.</p>
+        <p class="tech"><span class="vh">Technology: </span>LangChain, LangGraph, OpenAI, NestJS, Next.js, TypeScript, PostgreSQL, Prisma, RabbitMQ, Redis, Docker</p>
+      </div>
+      <div class="project-visuals">
+        <div class="system" data-system>
+          <div class="lanes" aria-hidden="true">
+            <div class="lane"><span data-n="hris">HRIS</span><span data-n="jira">Jira</span></div>
+            <div class="lane"><span data-n="tools">Tool calling</span><span data-n="mem">Memory and embeddings</span></div>
+            <div class="lane"><span data-n="load">Workload agent</span><span data-n="est">Estimation agent</span><span data-n="crit">Criteria agent</span><span data-n="eod">End-of-day agent</span></div>
+            <div class="lane"><span data-n="out">Structured output</span></div>
+          </div>
+          <div class="trace">
+            <h4>Follow a task</h4>
+            <ol>
+              <li data-on="hris jira">People and task data come from HRIS and Jira</li>
+              <li data-on="tools mem">Agents gather context with tools and memory</li>
+              <li data-on="load est crit">They weigh workload, estimate and draft criteria</li>
+              <li data-on="out eod">Results return in a structure the platform can use</li>
+            </ol>
+          </div>
+        </div>
+        <!-- SCREENSHOT: assets/projects/ai-task-management.webp (same img markup as PLUX) -->
+        <div class="shot shot-empty" hidden><p>AI Task Management screenshot<br>1600 × 1000</p></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="project">
+    <div class="wrap project-grid">
+      <div class="project-copy">
+        <h3>How does someone get from resume to contract in one place?</h3>
+        <p class="project-name"><strong>Digi-job</strong> Talent and workforce management platform.</p>
+        <p>A microservices platform connecting businesses and professionals through recruitment, screening, matching, contracts and workforce operations.</p>
+        <p>Clients, talent and admins each have their own portal. AI parses resumes, and services communicate asynchronously.</p>
+        <p class="tech"><span class="vh">Technology: </span>NestJS, Next.js, React, TypeScript, PostgreSQL, Prisma, RabbitMQ, Redis, OpenAI, AWS, Docker</p>
+      </div>
+      <div class="project-visuals">
+        <div class="system" data-system>
+          <div class="lanes" aria-hidden="true">
+            <div class="lane"><span data-n="client">Client portal</span><span data-n="talent">Talent portal</span><span data-n="admin">Admin portal</span></div>
+            <div class="lane"><span data-n="mq">Message broker</span></div>
+            <div class="lane"><span data-n="parse">Resume parsing</span><span data-n="match">Screening and matching</span></div>
+            <div class="lane"><span data-n="contract">Contracts</span><span data-n="ops">Workforce operations</span></div>
+          </div>
+          <div class="trace">
+            <h4>Follow an application</h4>
+            <ol>
+              <li data-on="talent">A professional shares a resume</li>
+              <li data-on="mq parse">A message hands it to AI parsing</li>
+              <li data-on="match client">Screening and matching connect them to a business</li>
+              <li data-on="contract ops">A contract leads into day-to-day operations</li>
+            </ol>
+          </div>
+        </div>
+        <!-- SCREENSHOT: assets/projects/digi-job.webp (same img markup as PLUX) -->
+        <div class="shot shot-empty" hidden><p>Digi-job screenshot<br>1600 × 1000</p></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="project">
+    <div class="wrap project-grid">
+      <div class="project-copy">
+        <h3>How do cases, hours and invoices stay in agreement?</h3>
+        <p class="project-name"><strong>DTS-Lawfirm</strong> Legal practice management platform.</p>
+        <p>A multi-tenant enterprise platform that brings client and case management, contracts, timesheets, billing and invoicing together.</p>
+        <p>It supports complex financial calculations, tenant-aware access and multilingual workflows across web and mobile.</p>
+        <p class="tech"><span class="vh">Technology: </span>NestJS, Node.js, TypeScript, SvelteKit, PostgreSQL, Prisma, AWS</p>
+      </div>
+      <div class="project-visuals">
+        <div class="system" data-system>
+          <div class="lanes" aria-hidden="true">
+            <div class="lane"><span data-n="web">Web app</span><span data-n="mob">Mobile app</span></div>
+            <div class="lane"><span data-n="tenant">Tenant-aware access</span></div>
+            <div class="lane"><span data-n="case">Clients and cases</span><span data-n="con">Contracts</span><span data-n="time">Timesheets</span></div>
+            <div class="lane"><span data-n="bill">Billing</span><span data-n="inv">Invoicing</span></div>
+          </div>
+          <div class="trace">
+            <h4>Follow an hour of work</h4>
+            <ol>
+              <li data-on="web mob tenant">Someone signs in to their own firm’s workspace</li>
+              <li data-on="case time">They log an hour against a case</li>
+              <li data-on="con bill">Billing calculates what is owed</li>
+              <li data-on="inv">The client receives an invoice</li>
+            </ol>
+          </div>
+        </div>
+        <!-- SCREENSHOT: assets/projects/dts-lawfirm.webp (same img markup as PLUX) -->
+        <div class="shot shot-empty" hidden><p>DTS-Lawfirm screenshot<br>1600 × 1000</p></div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="ai-band" aria-labelledby="ai-title">
+  <div class="wrap ai-grid">
+    <h2 id="ai-title">AI helps at every stage. People still make the decisions.</h2>
+    <div>
+      <p>I design and build AI-assisted workflows that support the whole development process:</p>
+      <ul class="stages">
+        <li>Requirements analysis</li><li>Technical documentation</li><li>Coding</li><li>Code review</li><li>Testing</li><li>Security assessments</li><li>Technical decisions</li>
+      </ul>
+      <p>For LLM applications I work with MCP, RAG, CAG, vector databases, LangChain and LangGraph. For automation, Zapier and n8n.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap block" id="experience" aria-labelledby="exp-title">
+  <h2 id="exp-title">Experience</h2>
+  <div class="job job-now">
+    <div><h3>Technical Lead</h3><p>Ifelse Corp.<br>Jun 2024 to present</p></div>
+    <ul>
+      <li>Partner with clients to turn business ideas and requirements into working software, from planning through delivery.</li>
+      <li>Lead decisions on technology selection, system architecture, server infrastructure and database design.</li>
+      <li>Set engineering standards, development workflows and technical practices.</li>
+      <li>Build foundational codebases and core application components.</li>
+      <li>Manage the technology department, mentor developers and help the team through technical challenges.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div><h3>Senior Software Engineer</h3><p>Yondu Inc.<br>Nov 2021 to Jun 2024</p></div>
+    <ul>
+      <li>Turned technical designs and requirements into front-end and back-end applications, within agreed timelines and budgets.</li>
+      <li>Wrote unit tests, diagnosed issues and supported QA and release readiness.</li>
+      <li>Managed deployments across staging environments and maintained source code repositories.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div><h3>Software Engineer</h3><p>Multisys Technologies Corp.<br>May 2021 to Nov 2021</p></div>
+    <ul>
+      <li>Developed secure, test-driven software and contributed to architecture, code reviews and documentation.</li>
+      <li>Tested and maintained platform APIs for reliability, efficiency and scalability.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div><h3>Senior Web Developer</h3><p>PCI Tech Center<br>Dec 2017 to May 2021</p></div>
+    <ul>
+      <li>Led client-facing web and mobile projects, overseeing quality, timelines and resources.</li>
+      <li>Established departmental plans, operating procedures and application documentation.</li>
+      <li>Managed task assignments and evaluated team performance.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div><h3>Education</h3><p>2013 to 2017</p></div>
+    <div class="edu">
+      <p><strong>Bachelor of Science in Computer Science</strong><br>Eulogio “Amang” Rodriguez Institute of Science and Technology</p>
+      <p><a href="https://drive.google.com/drive/folders/1XIXz1sVzrQMqlnSeBGF8O7ICljhennPx?usp=sharing" target="_blank" rel="noopener">View certifications on Google Drive</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="skills-band" id="skills" aria-labelledby="skills-title">
+  <div class="wrap block">
+    <h2 id="skills-title">Skills</h2>
+    <dl class="focus">
+      <div><dt>Financial engineering</dt><dd>Digital asset custody, ledger integrity, reconciliation and security.</dd></div>
+      <div><dt>Agentic AI</dt><dd>LLM orchestration, tool calling, contextual analysis and structured outputs.</dd></div>
+      <div><dt>Distributed systems</dt><dd>Microservices, messaging, reusable services and asynchronous processing.</dd></div>
+      <div><dt>Enterprise SaaS</dt><dd>Multi-tenant architecture, business workflows and complex financial logic.</dd></div>
+    </dl>
+    <dl class="tools">
+      <div><dt>Leadership</dt><dd>Technology strategy, solution architecture, mentoring, stakeholder management, Agile, Scrum, Lean, Waterfall</dd></div>
+      <div><dt>Languages and web</dt><dd>JavaScript, TypeScript, PHP, Rust, HTML, CSS, Sass, Node.js, AJAX, jQuery, Axios</dd></div>
+      <div><dt>Frameworks</dt><dd>NestJS, AdonisJS, Laravel, CodeIgniter, Vue.js, Nuxt.js, React, Next.js, SvelteKit, Tailwind CSS, Pinia, Redux Toolkit, Zustand</dd></div>
+      <div><dt>Databases</dt><dd>PostgreSQL, MySQL, MariaDB, MongoDB, DynamoDB</dd></div>
+      <div><dt>Cloud</dt><dd>AWS (EC2, S3, MediaConvert, SNS, SQS, ECS, ECR, Elastic Load Balancing, Auto Scaling, VPC), Docker, Nginx, Apache, Linux</dd></div>
+      <div><dt>DevOps</dt><dd>Jenkins, GitHub Actions, AWS CodePipeline, Git, GitHub, GitLab, Bitbucket, AWS CodeCommit</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>What are you trying to build?</h2>
+    <p class="lead">If you’re hiring a technical lead or planning a project, I’d like to hear about it.</p>
+    <p class="email"><a href="mailto:ronnelsuan.rs@gmail.com">ronnelsuan.rs@gmail.com</a>
+      <button class="btn btn-line" type="button" id="copy" hidden>Copy email</button></p>
+    <p class="vh" role="status" id="copy-status"></p>
+    <ul class="contact-links">
+      <li><a href="tel:+639957824563">+63 995 782 4563</a></li>
+      <li><a href="https://www.linkedin.com/in/ronnel-suan-930792141/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="assets/Ronnel-Suan-CV.pdf" download>Download CV (PDF)</a></li>
+      <li>Makati City, Philippines</li>
+    </ul>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
