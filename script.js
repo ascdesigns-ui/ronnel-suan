@@ -122,7 +122,28 @@ const tabset = (tabs, panels, changed = () => {}) => {
     const on = band.classList.toggle('night');
     lamp.setAttribute('aria-pressed', String(on));
     say(on ? 'Lamp on. Some questions need a quiet evening.' : 'Lamp off. Back to daylight.');
+    placeTip();
   };
+
+  // Guide over the lamp while the pointer or keyboard focus is on it.
+  const tip = el('span', { className: 'desk-tip' });
+  tip.setAttribute('aria-hidden', 'true');
+  band.append(tip);
+  const placeTip = () => {
+    if (!tip.classList.contains('show')) return;
+    const on = band.classList.contains('night');
+    tip.textContent = `Switch ${on ? 'off' : 'on'} lamp`;
+    const shade = lamp.querySelector('.dark').getBoundingClientRect();
+    const box = band.getBoundingClientRect();
+    tip.style.left = `${shade.left + shade.width / 2 - box.left}px`;
+    tip.style.top = `${shade.top - box.top}px`;
+  };
+  const showTip = () => { tip.classList.add('show'); placeTip(); };
+  const hideTip = () => tip.classList.remove('show');
+  lamp.addEventListener('pointerenter', (event) => { if (event.pointerType !== 'touch') showTip(); });
+  lamp.addEventListener('pointerleave', hideTip);
+  lamp.addEventListener('focus', showTip);
+  lamp.addEventListener('blur', hideTip);
   lamp.setAttribute('aria-pressed', 'false');
   lamp.addEventListener('click', toggleLamp);
 
@@ -161,7 +182,7 @@ const tabset = (tabs, panels, changed = () => {}) => {
 
 /* Navigation: mark the section being read. */
 (() => {
-  const links = [...document.querySelectorAll('nav a')];
+  const links = [...document.querySelectorAll('nav a[href^="#"]')];
   // Contact is included so no link stays marked once the reader gets there.
   const sections = [...links.map((a) => document.querySelector(a.hash)), document.getElementById('contact')];
   const update = () => {
@@ -205,36 +226,6 @@ const tabset = (tabs, panels, changed = () => {}) => {
   grid.querySelector('.tabs').hidden = false;
   grid.classList.add('live');
   select(0);
-
-  // Planning board: each note moves from Plan to Build to Ship, then starts again.
-  const columns = ['Plan', 'Build', 'Ship'];
-  const notes = [...grid.querySelectorAll('.note')].map((node) => ({ node, name: node.dataset.note, col: Number(node.dataset.col) }));
-  let order = notes.slice();
-  const arrange = () => {
-    const filled = [0, 0, 0];
-    order.forEach((n) => {
-      n.node.style.transform = `translate(${22 + n.col * 138}px, ${50 + filled[n.col] * 50}px)`;
-      filled[n.col] += 1;
-      n.node.setAttribute('aria-label', `${n.name}, in ${columns[n.col]}. Move to ${columns[(n.col + 1) % 3]}`);
-    });
-  };
-  const advance = (n) => {
-    n.col = (n.col + 1) % 3;
-    order = order.filter((other) => other !== n).concat(n);
-    arrange();
-  };
-  notes.forEach((n) => {
-    n.node.setAttribute('role', 'button');
-    n.node.setAttribute('tabindex', '0');
-    n.node.addEventListener('click', () => advance(n));
-    n.node.addEventListener('keydown', (event) => {
-      if (event.key !== 'Enter' && event.key !== ' ') return;
-      event.preventDefault();
-      advance(n);
-    });
-  });
-  arrange();
-  grid.querySelector('.board-hint').hidden = false;
 })();
 
 /* Project systems: draw the connections, then play or choose a step. */
@@ -358,7 +349,7 @@ document.querySelectorAll('[data-system]').forEach((system) => {
 
 /* Work: each card opens its project in a modal. Links to a project anywhere on the page do the same. */
 (() => {
-  const dialogs = [...document.querySelectorAll('.modal')];
+  const dialogs = [...document.querySelectorAll('.modal.project')];
   const names = dialogs.map((d) => d.querySelector('.project-title').textContent);
   const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
   let opener = null;
@@ -403,111 +394,76 @@ document.querySelectorAll('[data-system]').forEach((system) => {
   if (fromHash(location.hash) >= 0) open(fromHash(location.hash));
 })();
 
-/* Skills: one toolkit to filter, search and choose from. Each tool says where it was used. */
+/* Skills: the toolkit moves past in three rows. Tools from the projects keep their colours. */
 (() => {
   const toolkit = document.getElementById('toolkit');
+  const marquee = document.getElementById('marquee');
   const projects = [...document.querySelectorAll('.project')].map((p) => ({
     id: p.dataset.card,
-    name: p.querySelector('.project-title').textContent,
     tech: [...p.querySelectorAll('.tech li')].map((li) => li.textContent),
   }));
-  // Tools share the colour they have in the project lists.
   const colour = Object.fromEntries([...document.querySelectorAll('.tech li')].map((li) => [li.textContent, li.className]));
-  const uses = (t) => projects.filter((p) => p.tech.includes(t));
-  const groups = [...document.querySelectorAll('.tools > div')].map((row) => ({
-    name: row.querySelector('dt').textContent,
-    tools: row.querySelector('dd').textContent
+  const groups = Object.fromEntries([...document.querySelectorAll('.tools > div')].map((row) => [
+    row.querySelector('dt').textContent,
+    row.querySelector('dd').textContent
       .replace(/AWS \((.*?)\)/, (m, list) => ['AWS', ...list.split(', ').map((s) => `AWS ${s}`)].join(', '))
       .split(', '),
-  }));
-  const all = groups.flatMap((g) => g.tools.map((name) => ({ name, group: g.name })));
+  ]));
+  const rows = [
+    ['Leadership', 'Languages and web', 'Security and custody'],
+    ['Frameworks', 'Data and messaging', 'AI and automation'],
+    ['Cloud', 'DevOps'],
+  ].map((names) => names.flatMap((n) => groups[n] || []));
+  const total = Object.values(groups).flat().length;
+  document.getElementById('tool-count').textContent = `${total} tools across ${Object.keys(groups).length} areas`;
 
-  const chips = document.getElementById('chips');
-  const input = document.getElementById('tech-search');
-  const result = document.getElementById('finder-result');
-  const count = document.getElementById('tool-count');
-  const filters = document.getElementById('filters');
-  const key = (t) => t.toLowerCase().replace(/[\s.\-()]/g, '');
-  const PROJECTS = 'In the projects';
-  let area = PROJECTS;
-  const idle = () => result.replaceChildren(el('strong', { textContent: 'Choose a tool' }), 'See where Ronnel used it, or which part of his toolkit it belongs to.');
-
-  const show = (tool) => {
-    all.forEach((t) => t.chip.setAttribute('aria-pressed', String(t === tool)));
-    const found = uses(tool.name);
-    result.replaceChildren(el('span', { className: 'area', textContent: tool.group }), el('strong', { textContent: tool.name }));
-    if (!found.length) { result.append('Part of Ronnel’s wider toolkit, outside the four projects above.'); return; }
-    result.append('Used in ');
-    found.forEach((p, i) => {
-      if (i) result.append(i === found.length - 1 ? ' and ' : ', ');
-      result.append(el('a', { href: `#${p.id}`, textContent: p.name }));
-    });
-    result.append('.');
+  const chips = [];
+  const list = (tools, copy) => {
+    const ul = el('ul');
+    if (copy) ul.setAttribute('aria-hidden', 'true');
+    ul.append(...tools.map((t) => {
+      const li = el('li', { className: colour[t] ? `chip ${colour[t]}` : 'chip', textContent: t });
+      li.dataset.tool = t;
+      chips.push(li);
+      return li;
+    }));
+    return ul;
   };
-
-  all.forEach((t) => {
-    t.chip = el('button', { type: 'button', className: colour[t.name] ? `chip ${colour[t.name]}` : 'chip', textContent: t.name });
-    t.chip.setAttribute('aria-pressed', 'false');
-    t.chip.addEventListener('click', () => show(t));
+  rows.forEach((tools) => {
+    const track = el('div', { className: 'marquee-track' });
+    // Two copies side by side, so the row loops without a gap.
+    track.append(list(tools, false), list(tools, true));
+    const row = el('div', { className: 'marquee-row' });
+    row.append(track);
+    marquee.append(row);
   });
-  chips.append(...all.map((t) => t.chip));
+  toolkit.hidden = false;
 
-  const inArea = (t, name) => (name === 'All' ? true : name === PROJECTS ? uses(t.name).length > 0 : t.group === name);
-  const areaButtons = [PROJECTS, 'All', ...groups.map((g) => g.name)].map((name) => {
-    const n = all.filter((t) => inArea(t, name)).length;
-    const button = el('button', { type: 'button', className: 'filter', textContent: name });
-    button.append(el('span', { textContent: String(n) }));
-    button.addEventListener('click', () => { area = name; input.value = ''; render(); });
-    return button;
+  // Every row moves at the same speed, whatever its length.
+  const pace = () => marquee.querySelectorAll('.marquee-track').forEach((track) => {
+    track.style.setProperty('--dur', `${Math.round(track.scrollWidth / 2 / 40)}s`);
   });
-  filters.append(...areaButtons);
+  pace();
+  document.fonts.ready.then(pace);
 
-  const render = () => {
-    const query = key(input.value);
-    const showing = all.filter((t) => (query ? key(t.name).includes(query) : inArea(t, area)));
-    all.forEach((t) => { t.chip.hidden = !showing.includes(t); });
-    areaButtons.forEach((b) => b.setAttribute('aria-pressed', String(!query && b.firstChild.textContent === area)));
-    count.textContent = query
-      ? `${showing.length} ${showing.length === 1 ? 'tool matches' : 'tools match'} “${input.value.trim()}”`
-      : `${showing.length} ${showing.length === 1 ? 'tool' : 'tools'}${area === 'All' ? '' : area === PROJECTS ? ' used in the four projects' : ` in ${area.toLowerCase()}`}`;
-    if (query && !showing.length) {
-      result.replaceChildren(el('strong', { textContent: 'Not on the list' }), 'It isn’t in the CV, but you can ', el('a', { href: '#contact', textContent: 'ask Ronnel about it' }), '.');
-    } else if (query && showing.length === 1) {
-      show(showing[0]);
-    }
-  };
-  input.addEventListener('input', render);
 
   // Pointing at a focus area lights up the tools of its project.
   document.querySelectorAll('.focus-item').forEach((item) => {
     const project = projects.find((p) => p.id === item.dataset.project);
     const on = () => {
-      chips.classList.add('focusing');
-      all.forEach((t) => t.chip.classList.toggle('lit', project.tech.includes(t.name)));
+      marquee.classList.add('focusing');
+      chips.forEach((c) => c.classList.toggle('lit', project.tech.includes(c.dataset.tool)));
     };
-    const off = () => chips.classList.remove('focusing');
+    const off = () => marquee.classList.remove('focusing');
     item.addEventListener('pointerenter', on);
     item.addEventListener('pointerleave', off);
     item.addEventListener('focus', on);
     item.addEventListener('blur', off);
   });
-
-  toolkit.hidden = false;
-  idle();
-  render();
 })();
 
-/* Contact: the chosen reason becomes the email subject. */
+/* Contact: copy the email address. */
 (() => {
-  const reasons = document.getElementById('reasons');
-  const email = document.getElementById('email');
-  const update = () => {
-    email.href = `mailto:ronnelsuan.rs@gmail.com?subject=${encodeURIComponent(reasons.querySelector(':checked').value)}`;
-  };
-  reasons.hidden = false;
-  reasons.addEventListener('change', update);
-  update();
-
   const copy = document.getElementById('copy');
   if (!navigator.clipboard) return;
   const status = document.getElementById('copy-status');
@@ -523,5 +479,84 @@ document.querySelectorAll('[data-system]').forEach((system) => {
     copy.textContent = status.textContent = message;
     clearTimeout(timer);
     timer = setTimeout(() => { copy.textContent = 'Copy email'; status.textContent = ''; }, 2500);
+  });
+})();
+
+
+/* Let's talk: a short form in a modal. It writes the email for the reader's own email app. */
+(() => {
+  const dialog = document.getElementById('talk');
+  const form = document.getElementById('talk-form');
+  const formView = dialog.querySelector('.talk-form-view');
+  const done = document.getElementById('talk-done');
+  const address = 'ronnelsuan.rs@gmail.com';
+  let opener = null;
+  let written = '';
+
+  const open = (event) => {
+    event.preventDefault();
+    opener = event.currentTarget;
+    formView.hidden = false;
+    done.hidden = true;
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    form.querySelector(':checked').focus();
+  };
+  document.querySelectorAll('.talk, .talk-cta').forEach((a) => a.addEventListener('click', open));
+  dialog.querySelectorAll('.modal-close, .talk-close').forEach((b) => b.addEventListener('click', () => dialog.close()));
+  dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => {
+    if (!done.hidden) { form.reset(); form.querySelectorAll('[aria-invalid]').forEach(clear); }
+    if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+  });
+
+  const checks = {
+    name: (v) => (v ? '' : 'Enter your name.'),
+    email: (v) => (!v ? 'Enter your email address.' : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Enter an email address like name@company.com.'),
+    message: (v) => (v ? '' : 'Write a short message, even a line or two.'),
+  };
+  const clear = (input) => {
+    input.removeAttribute('aria-invalid');
+    const error = document.getElementById(`${input.id}-error`);
+    if (error) error.textContent = '';
+  };
+  const check = (input) => {
+    const message = checks[input.name](input.value.trim());
+    document.getElementById(`${input.id}-error`).textContent = message;
+    if (message) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+    return !message;
+  };
+  Object.keys(checks).forEach((name) => {
+    const input = form.elements[name];
+    // Check when the reader leaves a field, then keep the message current once it has shown.
+    input.addEventListener('blur', () => { if (input.value.trim()) check(input); });
+    input.addEventListener('input', () => { if (input.hasAttribute('aria-invalid')) check(input); });
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const invalid = Object.keys(checks).map((n) => form.elements[n]).filter((input) => !check(input));
+    if (invalid.length) { invalid[0].focus(); return; }
+    const f = form.elements;
+    const name = f.name.value.trim();
+    const company = f.company.value.trim();
+    const subject = `${f.reason.value}: ${name}${company ? `, ${company}` : ''}`;
+    written = `${f.message.value.trim()}\n\n${name}${company ? `\n${company}` : ''}\n${f.email.value.trim()}`;
+    el('a', { href: `mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(written)}` }).click();
+    formView.hidden = true;
+    done.hidden = false;
+    done.focus();
+  });
+
+  const copy = document.getElementById('talk-copy');
+  const status = document.getElementById('talk-copy-status');
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(written);
+      copy.textContent = status.textContent = 'Copied';
+    } catch {
+      copy.textContent = status.textContent = 'Couldn’t copy';
+    }
+    setTimeout(() => { copy.textContent = 'Copy your message'; status.textContent = ''; }, 2500);
   });
 })();

@@ -12,7 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23393C32'/%3E%3Cpath d='M8 9h7v6H8zM17 17h7v6h-7zM11.500 15v5H17' fill='none' stroke='%23EAE3D7' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=JetBrains+Mono:wght@500;700&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -27,6 +27,7 @@
     <nav aria-label="Main">
       <a href="#work">Work</a>
       <a href="#skills">Skills</a>
+      <a href="assets/Ronnel-Suan-CV.pdf" target="_blank" rel="noopener">Resume<span class="vh"> (PDF, opens in a new tab)</span></a>
     </nav>
     <a class="btn talk" href="#contact">Let’s talk</a>
   </div>
@@ -39,7 +40,7 @@
         <span class="row"><span class="line">Technical lead</span> <span class="line">who asks how</span></span>
         <span class="row"><span class="line">it should work,</span> <span class="line">then helps build it.</span></span>
       </h1>
-      <p class="lead">I’m Ronnel Suan, a <span class="keep">hands-on</span> software engineer with 8+ years in <span class="keep">full-stack</span> development, solution architecture and engineering leadership.</p>
+      <p class="lead">I’m Ronnel Suan, a technology leader and <span class="keep">hands-on</span> software engineer. I believe good engineering starts with understanding the problem, making thoughtful decisions, and building systems that people can rely on. I continuously explore technology, architecture, and AI to improve how we build software.</p>
     </div>
     <svg class="scene" viewBox="0 0 1200 470" role="group" aria-label="Illustrated desk with a notebook, laptop, coffee and lamp">
       <g data-depth="4"><circle class="disc" cx="440" cy="165" r="150"/></g>
@@ -133,15 +134,14 @@
     </div>
     <div class="stage">
       <article class="lead-panel" id="panel-lead">
-        <div><svg class="art board" viewBox="0 0 440 300" role="group" aria-label="Planning board">
+        <div><svg class="art board" viewBox="0 0 440 300" role="img" aria-label="Planning board: Roadmap in Plan, Sprint and Mentoring in Build, UAT in Ship">
           <path class="b-leg" d="M112 262L92 296M328 262L348 296"/>
           <rect class="b-frame" x="3" y="3" width="434" height="262" rx="12"/>
           <rect class="b-face" x="14" y="14" width="412" height="240" rx="5"/>
           <path class="b-rule" d="M151 28V242M289 28V242"/>
           <g class="b-title" aria-hidden="true"><text x="23" y="38">Plan</text><text x="160" y="38">Build</text><text x="298" y="38">Ship</text></g>
-          <g class="note n1" data-note="Roadmap" data-col="0"><rect width="120" height="44" rx="3"/><text x="60" y="28" text-anchor="middle">Roadmap</text></g><g class="note n2" data-note="Sprint" data-col="1"><rect width="120" height="44" rx="3"/><text x="60" y="28" text-anchor="middle">Sprint</text></g><g class="note n3" data-note="Mentoring" data-col="1"><rect width="120" height="44" rx="3"/><text x="60" y="28" text-anchor="middle">Mentoring</text></g><g class="note n1" data-note="UAT" data-col="2"><rect width="120" height="44" rx="3"/><text x="60" y="28" text-anchor="middle">UAT</text></g>
-        </svg>
-          <p class="board-hint" hidden>Select a note to move it along the board.</p></div>
+          <g class="note n1" transform="translate(22 50)"><rect width="120" height="44" rx="3"/><text x="60" y="28" text-anchor="middle">Roadmap</text></g><g class="note n2" transform="translate(160 50)"><rect width="120" height="44" rx="3"/><text x="60" y="28" text-anchor="middle">Sprint</text></g><g class="note n3" transform="translate(160 100)"><rect width="120" height="44" rx="3"/><text x="60" y="28" text-anchor="middle">Mentoring</text></g><g class="note n1" transform="translate(298 50)"><rect width="120" height="44" rx="3"/><text x="60" y="28" text-anchor="middle">UAT</text></g>
+        </svg></div>
         <div>
           <h3>Product &amp; engineering leadership</h3>
           <p>Sprint direction, UAT support, stakeholder communication, mentoring, roadmap alignment, and production readiness.</p>
@@ -264,7 +264,7 @@
 <section class="skills-band" id="skills" aria-labelledby="skills-title">
   <div class="wrap section-head">
     <h2 id="skills-title">Skills</h2>
-    <p>Four areas of focus and the tools behind them. Choose an area or a tool to see where it was used.</p>
+    <p>Four areas of focus and the tools behind them. Choose an area to see the project it shaped.</p>
   </div>
   <div class="wrap skills">
     <ol class="focus">
@@ -294,18 +294,11 @@
       </a></li>
     </ol>
     <div class="toolkit" id="toolkit" hidden>
-      <div class="toolkit-side">
+      <div class="toolkit-head">
         <h3 class="toolkit-title">Toolkit</h3>
-        <label class="search" for="tech-search"><span>Find a tool</span>
-          <span class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="tech-search" type="search" autocomplete="off" spellcheck="false"></span>
-        </label>
-        <p class="finder-result" id="finder-result" role="status"></p>
-      </div>
-      <div class="toolkit-main">
-        <div class="filters" id="filters" role="group" aria-label="Show tools by area"></div>
         <p class="tool-count" id="tool-count"></p>
-        <div class="chips" id="chips" role="group" aria-label="Tools"></div>
       </div>
+      <div class="marquee" id="marquee"></div>
     </div>
     <dl class="tools">
       <div><dt>Leadership</dt><dd>Technology strategy, Solution architecture, Mentoring, Stakeholder management, Agile, Scrum, Lean, Waterfall</dd></div>
@@ -633,23 +626,70 @@
   <div class="wrap">
     <h2>What are you trying to build?</h2>
     <p class="lead">If you’re hiring a technical lead or planning a project, I’d like to hear about it.</p>
-    <fieldset class="reasons" id="reasons" hidden>
-      <legend>I’m writing about</legend>
-      <label><input type="radio" name="reason" value="Technical lead role" checked><span>A technical lead role</span></label>
-      <label><input type="radio" name="reason" value="Project enquiry"><span>A project</span></label>
-      <label><input type="radio" name="reason" value="A question"><span>A question</span></label>
-    </fieldset>
+    <a class="btn talk-cta" href="mailto:ronnelsuan.rs@gmail.com?subject=Let%E2%80%99s%20talk">Let’s talk</a>
     <p class="email"><a id="email" href="mailto:ronnelsuan.rs@gmail.com">ronnelsuan.rs@gmail.com</a>
       <button class="btn btn-line" type="button" id="copy" hidden>Copy email</button></p>
     <p class="vh" role="status" id="copy-status"></p>
     <ul class="contact-links">
       <li><a href="tel:+639957824563">+63 995 782 4563</a></li>
       <li><a href="https://www.linkedin.com/in/ronnel-suan-930792141/" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="assets/Ronnel-Suan-CV.pdf" download>Download CV (PDF)</a></li>
       <li>Makati City, Philippines</li>
     </ul>
   </div>
 </footer>
+<dialog class="modal talk-modal" id="talk" aria-labelledby="talk-title">
+  <div class="modal-top"><button class="modal-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="talk-sheet">
+    <div class="talk-form-view">
+      <h2 id="talk-title">Let’s talk</h2>
+      <p class="talk-sub">Tell Ronnel a little about what you have in mind.</p>
+      <form class="talk-form" id="talk-form" novalidate>
+        <fieldset class="field reasons-field">
+          <legend>I’m writing about</legend>
+          <div class="reason-options">
+            <label><input type="radio" name="reason" value="A technical lead role" checked><span>A technical lead role</span></label>
+            <label><input type="radio" name="reason" value="A project"><span>A project</span></label>
+            <label><input type="radio" name="reason" value="A question"><span>A question</span></label>
+          </div>
+        </fieldset>
+        <div class="field-row">
+          <div class="field">
+            <label for="talk-name">Your name</label>
+            <input id="talk-name" name="name" type="text" autocomplete="name" required aria-describedby="talk-name-error">
+            <p class="field-error" id="talk-name-error"></p>
+          </div>
+          <div class="field">
+            <label for="talk-email">Your email</label>
+            <input id="talk-email" name="email" type="email" autocomplete="email" required aria-describedby="talk-email-error">
+            <p class="field-error" id="talk-email-error"></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="talk-company">Company <span class="optional">(optional)</span></label>
+          <input id="talk-company" name="company" type="text" autocomplete="organization">
+        </div>
+        <div class="field">
+          <label for="talk-message">Message</label>
+          <textarea id="talk-message" name="message" rows="5" required aria-describedby="talk-message-hint talk-message-error"></textarea>
+          <p class="field-hint" id="talk-message-hint">The role or project, the team, and any timing that matters.</p>
+          <p class="field-error" id="talk-message-error"></p>
+        </div>
+        <div class="talk-actions">
+          <button class="btn talk-send" type="submit">Send message</button>
+          <p class="talk-note">This opens your email app with the message ready to send.</p>
+        </div>
+      </form>
+    </div>
+    <div class="talk-done" id="talk-done" hidden tabindex="-1">
+      <span class="done-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <h2>Your message is ready</h2>
+      <p>Your email app should now be open with it. Press send there and it goes straight to Ronnel.</p>
+      <p class="talk-fallback">Nothing opened? <button class="link-btn" type="button" id="talk-copy">Copy your message</button> and email it to <a href="mailto:ronnelsuan.rs@gmail.com">ronnelsuan.rs@gmail.com</a>.</p>
+      <p class="vh" role="status" id="talk-copy-status"></p>
+      <button class="btn talk-close" type="button">Done</button>
+    </div>
+  </div>
+</dialog>
 <script src="script.js"></script>
 </body>
 </html>
