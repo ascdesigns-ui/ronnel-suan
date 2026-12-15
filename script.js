@@ -1,5 +1,15 @@
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const el = (tag, props = {}) => Object.assign(document.createElement(tag), props);
+// Hands focus back to whatever opened a modal. After a mouse or touch open it returns
+// without a focus ring; the ring comes back as soon as the reader moves on with the keyboard.
+const giveFocusBack = (target, byPointer) => {
+  if (!target || !target.isConnected) return;
+  target.focus({ preventScroll: true, focusVisible: !byPointer });
+  if (!byPointer) return;
+  const ringed = target.closest('.work-card') || target;
+  ringed.classList.add('quiet-focus');
+  target.addEventListener('blur', () => ringed.classList.remove('quiet-focus'), { once: true });
+};
 
 /* Tabs: one panel at a time, with arrow keys, Home and End. */
 const tabset = (tabs, panels, changed = () => {}) => {
@@ -340,6 +350,7 @@ document.querySelectorAll('[data-system]').forEach((system) => {
   const names = dialogs.map((d) => d.querySelector('.project-title').textContent);
   const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
   let opener = null;
+  let byPointer = false;
 
   const open = (index) => {
     const dialog = dialogs[index];
@@ -353,7 +364,7 @@ document.querySelectorAll('[data-system]').forEach((system) => {
 
   dialogs.forEach((dialog, i) => {
     const card = document.getElementById(dialog.dataset.card);
-    card.querySelector('.card-open').addEventListener('click', () => { opener = null; open(i); });
+    card.querySelector('.card-open').addEventListener('click', (event) => { opener = event.currentTarget; byPointer = event.detail > 0; open(i); });
     dialog.querySelector('.modal-close').addEventListener('click', () => dialog.close());
     // A click on the dimmed area outside the sheet closes it.
     dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
@@ -364,7 +375,7 @@ document.querySelectorAll('[data-system]').forEach((system) => {
       dialog.dispatchEvent(new Event('work:hide'));
       // Back to whatever opened the first project, once no project is showing.
       if (dialogs.some((d) => d.open)) return;
-      if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+      giveFocusBack(opener, byPointer);
       opener = null;
     });
   });
@@ -376,6 +387,7 @@ document.querySelectorAll('[data-system]').forEach((system) => {
     if (index < 0) return;
     event.preventDefault();
     opener = link;
+    byPointer = event.detail > 0;
     open(index);
   });
   if (fromHash(location.hash) >= 0) open(fromHash(location.hash));
@@ -478,11 +490,13 @@ document.querySelectorAll('[data-system]').forEach((system) => {
   const done = document.getElementById('talk-done');
   const address = 'ronnelsuan.rs@gmail.com';
   let opener = null;
+  let byPointer = false;
   let written = '';
 
   const open = (event) => {
     event.preventDefault();
     opener = event.currentTarget;
+    byPointer = event.detail > 0;
     formView.hidden = false;
     done.hidden = true;
     dialog.showModal();
@@ -494,7 +508,7 @@ document.querySelectorAll('[data-system]').forEach((system) => {
   dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => {
     if (!done.hidden) { form.reset(); form.querySelectorAll('[aria-invalid]').forEach(clear); }
-    if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+    giveFocusBack(opener, byPointer);
   });
 
   const checks = {
