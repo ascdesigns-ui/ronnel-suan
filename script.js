@@ -243,11 +243,18 @@ document.querySelectorAll('[data-system]').forEach((system) => {
   const nodes = Object.fromEntries([...system.querySelectorAll('[data-n]')].map((n) => [n.dataset.n, n]));
   const steps = [...system.querySelectorAll('[data-on]')];
   const sets = steps.map((s) => s.dataset.on.split(' '));
-  const play = system.querySelector('.play');
   const trace = system.querySelector('.trace');
-  const caption = el('p', { className: 'step-now' });
-  trace.append(caption);
   trace.classList.add('live');
+  trace.querySelector('.trace-head').append(el('p', { className: 'trace-hint', textContent: 'Choose a step, use the arrows, or select a box in the diagram.' }));
+  const chevron = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const prev = el('button', { type: 'button', className: 'step-nav', innerHTML: chevron('M15 5l-7 7 7 7') });
+  const next = el('button', { type: 'button', className: 'step-nav', innerHTML: chevron('M9 5l7 7-7 7') });
+  prev.setAttribute('aria-label', 'Previous step');
+  next.setAttribute('aria-label', 'Next step');
+  const count = el('p', { className: 'step-count' });
+  const controls = el('div', { className: 'step-controls' });
+  controls.append(count, prev, next);
+  trace.append(controls);
 
   const NS = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(NS, 'svg');
@@ -285,9 +292,9 @@ document.querySelectorAll('[data-system]').forEach((system) => {
   };
   new ResizeObserver(draw).observe(lanes);
 
-  const buttons = steps.map((step) => {
+  const buttons = steps.map((step, i) => {
     const button = el('button', { type: 'button' });
-    button.setAttribute('aria-label', step.textContent);
+    button.append(el('span', { className: 'step-num', textContent: String(i + 1) }), el('span', { textContent: step.textContent }));
     step.replaceChildren(button);
     return button;
   });
@@ -302,21 +309,24 @@ document.querySelectorAll('[data-system]').forEach((system) => {
       b.setAttribute('aria-pressed', String(i === index));
       b.classList.toggle('done', i < index);
     });
-    caption.textContent = buttons[index].getAttribute('aria-label');
+    count.textContent = `Step ${index + 1} of ${steps.length}`;
+    prev.disabled = index === 0;
+    next.disabled = index === steps.length - 1;
   };
 
   let timer = 0;
-  const stop = () => { clearInterval(timer); timer = 0; play.textContent = 'Play'; trace.classList.remove('playing'); };
+  const stop = () => { clearInterval(timer); timer = 0; trace.classList.remove('playing'); };
   const start = () => {
     clearInterval(timer);
     trace.classList.add('playing');
     select(0);
-    play.textContent = 'Pause';
     timer = setInterval(() => (current === steps.length - 1 ? stop() : select(current + 1)), 2200);
   };
   buttons.forEach((b, i) => b.addEventListener('click', () => { stop(); select(i); }));
-  play.hidden = false;
-  play.addEventListener('click', () => (timer ? stop() : start()));
+  prev.addEventListener('click', () => { stop(); select(Math.max(0, current - 1)); });
+  next.addEventListener('click', () => { stop(); select(Math.min(steps.length - 1, current + 1)); });
+  // With no pause button, any click on a step, arrow or box stops it, and so does tabbing into it.
+  system.addEventListener('focusin', stop);
   select(0);
 
   // Clicking a part of the diagram jumps to the first step that uses it.
@@ -329,91 +339,103 @@ document.querySelectorAll('[data-system]').forEach((system) => {
 
   // The project viewer says when this diagram is on show.
   const project = system.closest('.project');
-  project.addEventListener('work:show', () => (calm.matches ? select(0) : start()));
-  project.addEventListener('work:hide', stop);
+  // It plays through once, when the diagram scrolls into view inside the pop-up.
+  let seen = null;
+  project.addEventListener('work:show', () => {
+    stop();
+    select(0);
+    if (calm.matches) return;
+    seen?.disconnect();
+    seen = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      seen.disconnect();
+      start();
+    }, { root: project, threshold: 0.6 });
+    seen.observe(system);
+  });
+  project.addEventListener('work:hide', () => { seen?.disconnect(); stop(); });
 });
 
-/* Work: one project at a time, chosen by name, with Next, or from a link elsewhere on the page. */
+/* Work: each card opens its project in a modal. Links to a project anywhere on the page do the same. */
 (() => {
-  const works = document.getElementById('works');
-  const picker = works.querySelector('.picker');
-  const stage = works.querySelector('.works-stage');
-  const tabs = [...picker.children];
-  const projects = [...works.querySelectorAll('.project')];
-  const next = document.getElementById('next-work');
+  const dialogs = [...document.querySelectorAll('.modal')];
+  const names = dialogs.map((d) => d.querySelector('.project-title').textContent);
   const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
-  let current = 0;
-  let ready = false;
+  let opener = null;
 
-  // The first diagram plays once when it is reached, unless the visitor got there first.
-  const seen = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    seen.disconnect();
-    projects[current].dispatchEvent(new Event('work:show'));
-  }, { threshold: 0.35 });
-  stage.addEventListener('click', () => seen.disconnect());
-
-  const select = tabset(tabs, projects, (index) => {
-    const after = tabs[(index + 1) % tabs.length].textContent;
-    next.innerHTML = `<span>Next: ${after}</span>${arrow}`;
-    if (ready && index !== current) {
-      seen.disconnect();
-      projects[current].dispatchEvent(new Event('work:hide'));
-      projects[index].dispatchEvent(new Event('work:show'));
-    }
-    current = index;
-  });
-
-  next.addEventListener('click', () => {
-    select((current + 1) % tabs.length);
-    if (picker.getBoundingClientRect().top < 0) projects[current].scrollIntoView();
-  });
-
-  // Opening the details on one project keeps them open while comparing others.
-  const more = [...works.querySelectorAll('.more')];
-  more.forEach((d) => d.addEventListener('toggle', () => more.forEach((other) => { other.open = d.open; })));
-
-  const fromHash = (hash) => {
-    const index = projects.findIndex((p) => `#${p.id}` === hash);
-    if (index >= 0) select(index);
+  const open = (index) => {
+    const dialog = dialogs[index];
+    if (!opener) opener = document.activeElement;
+    dialogs.forEach((d) => { if (d.open && d !== dialog) d.close(); });
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+    dialog.querySelector('.modal-close').focus();
+    dialog.dispatchEvent(new Event('work:show'));
   };
+
+  dialogs.forEach((dialog, i) => {
+    const card = document.getElementById(dialog.dataset.card);
+    card.querySelector('.card-open').addEventListener('click', () => { opener = null; open(i); });
+    dialog.querySelector('.modal-close').addEventListener('click', () => dialog.close());
+    // A click on the dimmed area outside the sheet closes it.
+    dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+    const next = dialog.querySelector('.next-work');
+    next.innerHTML = `<span>Next: ${names[(i + 1) % names.length]}</span>${arrow}`;
+    next.addEventListener('click', () => open((i + 1) % dialogs.length));
+    dialog.addEventListener('close', () => {
+      dialog.dispatchEvent(new Event('work:hide'));
+      // Back to whatever opened the first project, once no project is showing.
+      if (dialogs.some((d) => d.open)) return;
+      if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+      opener = null;
+    });
+  });
+
+  const fromHash = (hash) => dialogs.findIndex((d) => `#${d.dataset.card}` === hash);
   document.addEventListener('click', (event) => {
     const link = event.target.closest('a[href^="#"]');
-    if (link) fromHash(link.hash);
+    const index = link ? fromHash(link.hash) : -1;
+    if (index < 0) return;
+    event.preventDefault();
+    opener = link;
+    open(index);
   });
-  addEventListener('hashchange', () => fromHash(location.hash));
-
-  picker.hidden = next.hidden = false;
-  works.classList.add('live');
-  select(0);
-  fromHash(location.hash);
-  ready = true;
-  seen.observe(stage);
+  if (fromHash(location.hash) >= 0) open(fromHash(location.hash));
 })();
 
-/* Technology finder: which projects used it, taken from each project's list. */
+/* Skills: one toolkit to filter, search and choose from. Each tool says where it was used. */
 (() => {
+  const toolkit = document.getElementById('toolkit');
   const projects = [...document.querySelectorAll('.project')].map((p) => ({
-    id: p.id,
-    name: p.querySelector('.project-name strong').textContent,
-    tech: p.querySelector('.tech').lastChild.textContent.split(', '),
+    id: p.dataset.card,
+    name: p.querySelector('.project-title').textContent,
+    tech: [...p.querySelectorAll('.tech li')].map((li) => li.textContent),
   }));
-  const featured = [...new Set(projects.flatMap((p) => p.tech))];
-  const listed = [...document.querySelectorAll('.tools dd')].slice(1)
-    .flatMap((dd) => dd.textContent.replace(/AWS \((.*?)\)/, 'AWS, $1').split(', '));
-  const extra = ['RAG', 'CAG', 'Vector databases', 'Zapier', 'n8n', 'Model Context Protocol (MCP)'];
+  // Tools share the colour they have in the project lists.
+  const colour = Object.fromEntries([...document.querySelectorAll('.tech li')].map((li) => [li.textContent, li.className]));
   const uses = (t) => projects.filter((p) => p.tech.includes(t));
-  const all = [...new Set([...featured, ...listed, ...extra])].sort((a, b) => uses(b).length - uses(a).length);
+  const groups = [...document.querySelectorAll('.tools > div')].map((row) => ({
+    name: row.querySelector('dt').textContent,
+    tools: row.querySelector('dd').textContent
+      .replace(/AWS \((.*?)\)/, (m, list) => ['AWS', ...list.split(', ').map((s) => `AWS ${s}`)].join(', '))
+      .split(', '),
+  }));
+  const all = groups.flatMap((g) => g.tools.map((name) => ({ name, group: g.name })));
 
   const chips = document.getElementById('chips');
   const input = document.getElementById('tech-search');
   const result = document.getElementById('finder-result');
-  const key = (t) => t.toLowerCase().replace(/[\s.\-]/g, '');
+  const count = document.getElementById('tool-count');
+  const filters = document.getElementById('filters');
+  const key = (t) => t.toLowerCase().replace(/[\s.\-()]/g, '');
+  const PROJECTS = 'In the projects';
+  let area = PROJECTS;
+  const idle = () => result.replaceChildren(el('strong', { textContent: 'Choose a tool' }), 'See where Ronnel used it, or which part of his toolkit it belongs to.');
 
-  const show = (tech) => {
-    chips.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c.textContent === tech)));
-    const found = uses(tech);
-    result.replaceChildren(el('strong', { textContent: tech }));
+  const show = (tool) => {
+    all.forEach((t) => t.chip.setAttribute('aria-pressed', String(t === tool)));
+    const found = uses(tool.name);
+    result.replaceChildren(el('span', { className: 'area', textContent: tool.group }), el('strong', { textContent: tool.name }));
     if (!found.length) { result.append('Part of Ronnel’s wider toolkit, outside the four projects above.'); return; }
     result.append('Used in ');
     found.forEach((p, i) => {
@@ -422,23 +444,56 @@ document.querySelectorAll('[data-system]').forEach((system) => {
     });
     result.append('.');
   };
+
+  all.forEach((t) => {
+    t.chip = el('button', { type: 'button', className: colour[t.name] ? `chip ${colour[t.name]}` : 'chip', textContent: t.name });
+    t.chip.setAttribute('aria-pressed', 'false');
+    t.chip.addEventListener('click', () => show(t));
+  });
+  chips.append(...all.map((t) => t.chip));
+
+  const inArea = (t, name) => (name === 'All' ? true : name === PROJECTS ? uses(t.name).length > 0 : t.group === name);
+  const areaButtons = [PROJECTS, 'All', ...groups.map((g) => g.name)].map((name) => {
+    const n = all.filter((t) => inArea(t, name)).length;
+    const button = el('button', { type: 'button', className: 'filter', textContent: name });
+    button.append(el('span', { textContent: String(n) }));
+    button.addEventListener('click', () => { area = name; input.value = ''; render(); });
+    return button;
+  });
+  filters.append(...areaButtons);
+
   const render = () => {
     const query = key(input.value);
-    const matches = query ? all.filter((t) => key(t).includes(query)) : featured.slice().sort((a, b) => uses(b).length - uses(a).length);
-    chips.replaceChildren(...matches.map((t) => {
-      const chip = el('button', { type: 'button', className: 'chip', textContent: t });
-      chip.addEventListener('click', () => show(t));
-      return chip;
-    }));
-    if (!matches.length) {
-      chips.replaceChildren();
+    const showing = all.filter((t) => (query ? key(t.name).includes(query) : inArea(t, area)));
+    all.forEach((t) => { t.chip.hidden = !showing.includes(t); });
+    areaButtons.forEach((b) => b.setAttribute('aria-pressed', String(!query && b.firstChild.textContent === area)));
+    count.textContent = query
+      ? `${showing.length} ${showing.length === 1 ? 'tool matches' : 'tools match'} “${input.value.trim()}”`
+      : `${showing.length} ${showing.length === 1 ? 'tool' : 'tools'}${area === 'All' ? '' : area === PROJECTS ? ' used in the four projects' : ` in ${area.toLowerCase()}`}`;
+    if (query && !showing.length) {
       result.replaceChildren(el('strong', { textContent: 'Not on the list' }), 'It isn’t in the CV, but you can ', el('a', { href: '#contact', textContent: 'ask Ronnel about it' }), '.');
-    } else {
-      show(matches.find((t) => key(t) === query) || matches[0]);
+    } else if (query && showing.length === 1) {
+      show(showing[0]);
     }
   };
   input.addEventListener('input', render);
-  document.getElementById('finder').hidden = false;
+
+  // Pointing at a focus area lights up the tools of its project.
+  document.querySelectorAll('.focus-item').forEach((item) => {
+    const project = projects.find((p) => p.id === item.dataset.project);
+    const on = () => {
+      chips.classList.add('focusing');
+      all.forEach((t) => t.chip.classList.toggle('lit', project.tech.includes(t.name)));
+    };
+    const off = () => chips.classList.remove('focusing');
+    item.addEventListener('pointerenter', on);
+    item.addEventListener('pointerleave', off);
+    item.addEventListener('focus', on);
+    item.addEventListener('blur', off);
+  });
+
+  toolkit.hidden = false;
+  idle();
   render();
 })();
 

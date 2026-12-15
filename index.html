@@ -26,7 +26,6 @@
     </a>
     <nav aria-label="Main">
       <a href="#work">Work</a>
-      <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
     </nav>
     <a class="btn talk" href="#contact">Let’s talk</a>
@@ -200,252 +199,435 @@
 <section id="work" aria-labelledby="work-title">
   <div class="wrap section-head">
     <h2 id="work-title">Four systems and the questions behind them</h2>
-    <p>Choose a project, then follow one thing through its system. The diagrams are simplified.</p>
+    <p>Open a project to see the question behind it and follow one thing through its system.</p>
   </div>
-
-  <div class="wrap works" id="works">
-    <div class="picker" role="tablist" aria-label="Projects" hidden>
-      <button type="button" role="tab" id="pick-plux" aria-controls="plux">PLUX</button>
-      <button type="button" role="tab" id="pick-ai-task" aria-controls="ai-task">AI Task Management</button>
-      <button type="button" role="tab" id="pick-digi-job" aria-controls="digi-job">Digi-job</button>
-      <button type="button" role="tab" id="pick-dts-lawfirm" aria-controls="dts-lawfirm">DTS-Lawfirm</button>
-    </div>
-    <div class="works-stage">
-  <article class="project" id="plux" tabindex="-1">
-    <div class="project-grid">
-      <div class="project-copy">
-        <h3>How do you change who holds the keys and keep every balance right?</h3>
-        <p class="project-name"><strong>PLUX</strong> Digital asset wallet and financial technology platform. Ongoing.</p>
-        <details class="more">
-          <summary>Details and technology</summary>
-          <p>I lead the technical architecture and work hands-on in the backend, covering deposits, withdrawals, portfolio management, financial accounting and earning products.</p>
-          <p>We are moving from traditional custodial infrastructure to Multi-Party Computation (MPC), with the focus on transaction integrity, reconciliation and application-specific wallets.</p>
-          <p class="tech"><span class="vh">Technology: </span>NestJS, TypeScript, Bun, PostgreSQL, Prisma, Cobo, MPC, PASETO, BullMQ, Redis, Docker, Codex</p>
-        </details>
-      </div>
-      <div class="project-visuals">
-        <div class="system" data-system>
-          <div class="lanes" aria-hidden="true" data-edges="dep-api wd-api earn-api api-queue api-ledger queue-ledger ledger-recon recon-cust recon-mpc">
-            <div class="lane"><span data-n="dep">Deposits</span><span data-n="wd">Withdrawals</span><span data-n="earn">Earning products</span></div>
-            <div class="lane"><span data-n="api">Backend API</span></div>
-            <div class="lane"><span data-n="queue">Job queue</span><span data-n="ledger">Ledger</span></div>
-            <div class="lane"><span data-n="recon">Reconciliation</span></div>
-            <div class="lane"><span data-n="cust">Custodial wallets</span><span data-n="mpc">MPC wallets</span></div>
-          </div>
-          <div class="trace">
-            <div class="trace-head"><h4>Follow a deposit</h4><button class="play" type="button" hidden>Play</button></div>
-            <ol>
-              <li data-on="dep api">A deposit reaches the backend</li>
-              <li data-on="queue">A background job processes it</li>
-              <li data-on="ledger">The ledger records the movement</li>
-              <li data-on="recon ledger cust mpc">Reconciliation checks the ledger against the wallets</li>
-            </ol>
-          </div>
-        </div>
-        <!-- SCREENSHOT: replace this div with
-             <img class="shot" src="assets/projects/plux.webp" width="1600" height="1000" loading="lazy" alt="Describe the screen"> -->
-        <div class="shot shot-empty" hidden><p>PLUX screenshot<br>1600 × 1000</p></div>
-      </div>
-    </div>
-  </article>
-
-  <article class="project" id="ai-task" tabindex="-1">
-    <div class="project-grid">
-      <div class="project-copy">
-        <h3>How much work can this team really take on?</h3>
-        <p class="project-name"><strong>AI Task Management</strong> Workforce and project management platform.</p>
-        <details class="more">
-          <summary>Details and technology</summary>
-          <p>A multi-tenant platform that connects HRIS and Jira with specialized AI agents. They assess workload, estimate tasks, write acceptance criteria and analyze the end of the day.</p>
-          <p>The agents use tool-based reasoning, memory and embeddings, and return structured outputs.</p>
-          <p class="tech"><span class="vh">Technology: </span>LangChain, LangGraph, OpenAI, NestJS, Next.js, TypeScript, PostgreSQL, Prisma, RabbitMQ, Redis, Docker</p>
-        </details>
-      </div>
-      <div class="project-visuals">
-        <div class="system" data-system>
-          <div class="lanes" aria-hidden="true" data-edges="hris-tools jira-tools hris-mem jira-mem tools-load tools-est mem-crit mem-eod load-out est-out crit-out eod-out">
-            <div class="lane"><span data-n="hris">HRIS</span><span data-n="jira">Jira</span></div>
-            <div class="lane"><span data-n="tools">Tool calling</span><span data-n="mem">Memory and embeddings</span></div>
-            <div class="lane"><span data-n="load">Workload agent</span><span data-n="est">Estimation agent</span><span data-n="crit">Criteria agent</span><span data-n="eod">End-of-day agent</span></div>
-            <div class="lane"><span data-n="out">Structured output</span></div>
-          </div>
-          <div class="trace">
-            <div class="trace-head"><h4>Follow a task</h4><button class="play" type="button" hidden>Play</button></div>
-            <ol>
-              <li data-on="hris jira">People and task data come from HRIS and Jira</li>
-              <li data-on="tools mem">Agents gather context with tools and memory</li>
-              <li data-on="load est crit">They weigh workload, estimate and draft criteria</li>
-              <li data-on="out eod">Results return in a structure the platform can use</li>
-            </ol>
-          </div>
-        </div>
-        <!-- SCREENSHOT: assets/projects/ai-task-management.webp (same img markup as PLUX) -->
-        <div class="shot shot-empty" hidden><p>AI Task Management screenshot<br>1600 × 1000</p></div>
-      </div>
-    </div>
-  </article>
-
-  <article class="project" id="digi-job" tabindex="-1">
-    <div class="project-grid">
-      <div class="project-copy">
-        <h3>How does someone get from resume to contract in one place?</h3>
-        <p class="project-name"><strong>Digi-job</strong> Talent and workforce management platform.</p>
-        <details class="more">
-          <summary>Details and technology</summary>
-          <p>A microservices platform connecting businesses and professionals through recruitment, screening, matching, contracts and workforce operations.</p>
-          <p>Clients, talent and admins each have their own portal. AI parses resumes, and services communicate asynchronously.</p>
-          <p class="tech"><span class="vh">Technology: </span>NestJS, Next.js, React, TypeScript, PostgreSQL, Prisma, RabbitMQ, Redis, OpenAI, AWS, Docker</p>
-        </details>
-      </div>
-      <div class="project-visuals">
-        <div class="system" data-system>
-          <div class="lanes" aria-hidden="true" data-edges="client-mq talent-mq admin-mq mq-parse mq-match parse-match match-contract contract-ops">
-            <div class="lane"><span data-n="client">Client portal</span><span data-n="talent">Talent portal</span><span data-n="admin">Admin portal</span></div>
-            <div class="lane"><span data-n="mq">Message broker</span></div>
-            <div class="lane"><span data-n="parse">Resume parsing</span><span data-n="match">Screening and matching</span></div>
-            <div class="lane"><span data-n="contract">Contracts</span><span data-n="ops">Workforce operations</span></div>
-          </div>
-          <div class="trace">
-            <div class="trace-head"><h4>Follow an application</h4><button class="play" type="button" hidden>Play</button></div>
-            <ol>
-              <li data-on="talent">A professional shares a resume</li>
-              <li data-on="mq parse">A message hands it to AI parsing</li>
-              <li data-on="match client">Screening and matching connect them to a business</li>
-              <li data-on="contract ops">A contract leads into day-to-day operations</li>
-            </ol>
-          </div>
-        </div>
-        <!-- SCREENSHOT: assets/projects/digi-job.webp (same img markup as PLUX) -->
-        <div class="shot shot-empty" hidden><p>Digi-job screenshot<br>1600 × 1000</p></div>
-      </div>
-    </div>
-  </article>
-
-  <article class="project" id="dts-lawfirm" tabindex="-1">
-    <div class="project-grid">
-      <div class="project-copy">
-        <h3>How do cases, hours and invoices stay in agreement?</h3>
-        <p class="project-name"><strong>DTS-Lawfirm</strong> Legal practice management platform.</p>
-        <details class="more">
-          <summary>Details and technology</summary>
-          <p>A multi-tenant enterprise platform that brings client and case management, contracts, timesheets, billing and invoicing together.</p>
-          <p>It supports complex financial calculations, tenant-aware access and multilingual workflows across web and mobile.</p>
-          <p class="tech"><span class="vh">Technology: </span>NestJS, Node.js, TypeScript, SvelteKit, PostgreSQL, Prisma, AWS</p>
-        </details>
-      </div>
-      <div class="project-visuals">
-        <div class="system" data-system>
-          <div class="lanes" aria-hidden="true" data-edges="web-tenant mob-tenant tenant-case tenant-con tenant-time con-bill time-bill bill-inv">
-            <div class="lane"><span data-n="web">Web app</span><span data-n="mob">Mobile app</span></div>
-            <div class="lane"><span data-n="tenant">Tenant-aware access</span></div>
-            <div class="lane"><span data-n="case">Clients and cases</span><span data-n="con">Contracts</span><span data-n="time">Timesheets</span></div>
-            <div class="lane"><span data-n="bill">Billing</span><span data-n="inv">Invoicing</span></div>
-          </div>
-          <div class="trace">
-            <div class="trace-head"><h4>Follow an hour of work</h4><button class="play" type="button" hidden>Play</button></div>
-            <ol>
-              <li data-on="web mob tenant">Someone signs in to their own firm’s workspace</li>
-              <li data-on="case time">They log an hour against a case</li>
-              <li data-on="con bill">Billing calculates what is owed</li>
-              <li data-on="inv">The client receives an invoice</li>
-            </ol>
-          </div>
-        </div>
-        <!-- SCREENSHOT: assets/projects/dts-lawfirm.webp (same img markup as PLUX) -->
-        <div class="shot shot-empty" hidden><p>DTS-Lawfirm screenshot<br>1600 × 1000</p></div>
-      </div>
-    </div>
-  </article>
-    </div>
-    <button class="next-work" type="button" id="next-work" hidden></button>
-  </div>
-</section>
-
-<section class="ai-band" aria-labelledby="ai-title">
-  <div class="wrap ai-grid">
-    <h2 id="ai-title">AI helps at every stage. People still make the decisions.</h2>
-    <div>
-      <p>I design and build AI-assisted workflows that support the whole development process:</p>
-      <ul class="stages">
-        <li>Requirements analysis</li><li>Technical documentation</li><li>Coding</li><li>Code review</li><li>Testing</li><li>Security assessments</li><li>Technical decisions</li>
-      </ul>
-      <p>For LLM applications I work with MCP, RAG, CAG, vector databases, LangChain and LangGraph. For automation, Zapier and n8n.</p>
-    </div>
-  </div>
-</section>
-
-<section class="wrap block" id="experience" aria-labelledby="exp-title">
-  <h2 id="exp-title">Experience</h2>
-  <div class="job job-now">
-    <div><h3>Technical Lead</h3><p>Ifelse Corp.<br>Jun 2024 to present</p></div>
-    <ul>
-      <li>Partner with clients to turn business ideas and requirements into working software, from planning through delivery.</li>
-      <li>Lead decisions on technology selection, system architecture, server infrastructure and database design.</li>
-      <li>Set engineering standards, development workflows and technical practices.</li>
-      <li>Build foundational codebases and core application components.</li>
-      <li>Manage the technology department, mentor developers and help the team through technical challenges.</li>
-    </ul>
-  </div>
-  <div class="job">
-    <div><h3>Senior Software Engineer</h3><p>Yondu Inc.<br>Nov 2021 to Jun 2024</p></div>
-    <ul>
-      <li>Turned technical designs and requirements into front-end and back-end applications, within agreed timelines and budgets.</li>
-      <li>Wrote unit tests, diagnosed issues and supported QA and release readiness.</li>
-      <li>Managed deployments across staging environments and maintained source code repositories.</li>
-    </ul>
-  </div>
-  <div class="job">
-    <div><h3>Software Engineer</h3><p>Multisys Technologies Corp.<br>May 2021 to Nov 2021</p></div>
-    <ul>
-      <li>Developed secure, test-driven software and contributed to architecture, code reviews and documentation.</li>
-      <li>Tested and maintained platform APIs for reliability, efficiency and scalability.</li>
-    </ul>
-  </div>
-  <div class="job">
-    <div><h3>Senior Web Developer</h3><p>PCI Tech Center<br>Dec 2017 to May 2021</p></div>
-    <ul>
-      <li>Led client-facing web and mobile projects, overseeing quality, timelines and resources.</li>
-      <li>Established departmental plans, operating procedures and application documentation.</li>
-      <li>Managed task assignments and evaluated team performance.</li>
-    </ul>
-  </div>
-  <div class="job">
-    <div><h3>Education</h3><p>2013 to 2017</p></div>
-    <div class="edu">
-      <p><strong>Bachelor of Science in Computer Science</strong><br>Eulogio “Amang” Rodriguez Institute of Science and Technology</p>
-      <p><a href="https://drive.google.com/drive/folders/1XIXz1sVzrQMqlnSeBGF8O7ICljhennPx?usp=sharing" target="_blank" rel="noopener">View certifications on Google Drive</a></p>
-    </div>
-  </div>
+  <ul class="wrap stack-key" aria-label="Technology colour key"><li class="t-backend">Backend</li><li class="t-frontend">Frontend</li><li class="t-data">Data and messaging</li><li class="t-ai">AI</li><li class="t-cloud">Cloud</li><li class="t-security">Security and custody</li></ul>
+  <ul class="wrap work-grid">
+    <li class="work-card" id="plux">
+      <div class="card-art"><svg class="art" viewBox="0 0 420 200" aria-hidden="true">
+        <rect class="paper nudge" x="150" y="40" width="96" height="44" rx="6"/><path class="ink thin nudge" d="M164 56H204"/>
+        <rect class="tan" x="128" y="66" width="148" height="96" rx="14"/><rect class="paper" x="236" y="96" width="56" height="34" rx="10"/><circle class="ink" cx="256" cy="113" r="3"/>
+        <rect class="green" x="40" y="146" width="66" height="16" rx="8"/><rect class="tan" x="46" y="128" width="66" height="16" rx="8"/><rect class="green" x="40" y="110" width="66" height="16" rx="8"/>
+        <path class="ink thin" d="M330 54L362 106L314 136Z"/><circle class="green" cx="330" cy="54" r="13"/><circle class="tan" cx="362" cy="106" r="13"/><circle class="paper" cx="314" cy="136" r="13"/>
+      </svg></div>
+      <p class="card-meta"><span>01 · Fintech</span><span class="card-status">Ongoing</span></p>
+      <h3><button class="card-open" type="button" aria-haspopup="dialog" aria-controls="plux-detail">PLUX</button></h3>
+      <p class="card-desc">A digital asset wallet platform moving from custodial infrastructure to MPC wallets.</p>
+      <ul class="stack" aria-label="Technology"><li class="t-backend">NestJS</li><li class="t-data">PostgreSQL</li><li class="t-cloud">Docker</li><li class="t-security">MPC</li><li class="more-tag"><span aria-hidden="true">+8 more</span><span class="vh">and 8 more</span></li></ul>
+      <p class="card-cta" aria-hidden="true">View project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></p>
+    </li>
+    <li class="work-card" id="ai-task">
+      <div class="card-art"><svg class="art" viewBox="0 0 420 200" aria-hidden="true">
+        <rect class="paper" x="40" y="34" width="150" height="132" rx="10"/>
+        <rect class="tan" x="56" y="54" width="18" height="18" rx="4"/><path class="ink thin" d="M60 63L64 67L71 58M86 63H172"/>
+        <rect class="paper" x="56" y="91" width="18" height="18" rx="4"/><path class="ink thin" d="M86 100H160"/>
+        <rect class="paper" x="56" y="128" width="18" height="18" rx="4"/><path class="ink thin" d="M86 137H168"/>
+        <path class="ink" d="M218 166H372"/><rect class="green" x="230" y="96" width="30" height="70" rx="4"/><rect class="tan" x="276" y="70" width="30" height="96" rx="4"/><rect class="paper" x="322" y="118" width="30" height="48" rx="4"/>
+        <path class="tan nudge" d="M352 24Q354 42 372 44Q354 46 352 64Q350 46 332 44Q350 42 352 24Z"/>
+      </svg></div>
+      <p class="card-meta"><span>02 · AI and workforce</span></p>
+      <h3><button class="card-open" type="button" aria-haspopup="dialog" aria-controls="ai-task-detail">AI Task Management</button></h3>
+      <p class="card-desc">A workforce platform where AI agents weigh team workload and estimate tasks.</p>
+      <ul class="stack" aria-label="Technology"><li class="t-backend">NestJS</li><li class="t-frontend">Next.js</li><li class="t-ai">LangGraph</li><li class="t-ai">OpenAI</li><li class="more-tag"><span aria-hidden="true">+7 more</span><span class="vh">and 7 more</span></li></ul>
+      <p class="card-cta" aria-hidden="true">View project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></p>
+    </li>
+    <li class="work-card" id="digi-job">
+      <div class="card-art"><svg class="art" viewBox="0 0 420 200" aria-hidden="true">
+        <rect class="paper" x="46" y="32" width="104" height="136" rx="8"/><circle class="tan" cx="76" cy="64" r="15"/><path class="ink thin" d="M102 58H134M102 72H126M62 100H134M62 116H134M62 132H116"/>
+        <path class="ink nudge" d="M170 100H220M206 86L220 100L206 114"/>
+        <rect class="paper" x="240" y="32" width="114" height="136" rx="8"/><path class="ink thin" d="M256 58H338M256 74H338M256 90H312"/>
+        <path class="ink thin" d="M258 140C266 126 274 150 282 136S296 146 306 134"/><circle class="green" cx="334" cy="140" r="18"/><path class="ink thin" d="M326 140L332 146L343 134"/>
+      </svg></div>
+      <p class="card-meta"><span>03 · Talent and HR</span></p>
+      <h3><button class="card-open" type="button" aria-haspopup="dialog" aria-controls="digi-job-detail">Digi-job</button></h3>
+      <p class="card-desc">A talent platform that takes professionals from resume to signed contract.</p>
+      <ul class="stack" aria-label="Technology"><li class="t-backend">NestJS</li><li class="t-frontend">Next.js</li><li class="t-data">RabbitMQ</li><li class="t-ai">OpenAI</li><li class="more-tag"><span aria-hidden="true">+7 more</span><span class="vh">and 7 more</span></li></ul>
+      <p class="card-cta" aria-hidden="true">View project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></p>
+    </li>
+    <li class="work-card" id="dts-lawfirm">
+      <div class="card-art"><svg class="art" viewBox="0 0 420 200" aria-hidden="true">
+        <circle class="paper" cx="62" cy="82" r="32"/><path class="ink thin" d="M62 82V62M62 82H78"/>
+        <path class="ink" d="M200 56V160M140 68H260"/><rect class="tan" x="166" y="156" width="68" height="12" rx="4"/><circle class="paper" cx="200" cy="56" r="8"/>
+        <g class="nudge"><path class="ink thin" d="M140 68L120 118M140 68L160 118"/><path class="tan" d="M112 118H168Q140 148 112 118Z"/></g>
+        <path class="ink thin" d="M260 68L240 118M260 68L280 118"/><path class="green" d="M232 118H288Q260 148 232 118Z"/>
+        <rect class="paper" x="314" y="40" width="66" height="90" rx="6"/><path class="ink thin" d="M326 60H368M326 74H360M326 88H368"/><path class="ink" d="M326 110H368"/>
+      </svg></div>
+      <p class="card-meta"><span>04 · Legal SaaS</span></p>
+      <h3><button class="card-open" type="button" aria-haspopup="dialog" aria-controls="dts-lawfirm-detail">DTS-Lawfirm</button></h3>
+      <p class="card-desc">A legal practice platform that keeps cases, hours and invoices in agreement.</p>
+      <ul class="stack" aria-label="Technology"><li class="t-backend">NestJS</li><li class="t-frontend">SvelteKit</li><li class="t-data">PostgreSQL</li><li class="t-cloud">AWS</li><li class="more-tag"><span aria-hidden="true">+3 more</span><span class="vh">and 3 more</span></li></ul>
+      <p class="card-cta" aria-hidden="true">View project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></p>
+    </li>
+  </ul>
 </section>
 
 <section class="skills-band" id="skills" aria-labelledby="skills-title">
-  <div class="wrap block">
+  <div class="wrap section-head">
     <h2 id="skills-title">Skills</h2>
-    <dl class="focus">
-      <div><dt>Financial engineering</dt><dd>Digital asset custody, ledger integrity, reconciliation and security.</dd></div>
-      <div><dt>Agentic AI</dt><dd>LLM orchestration, tool calling, contextual analysis and structured outputs.</dd></div>
-      <div><dt>Distributed systems</dt><dd>Microservices, messaging, reusable services and asynchronous processing.</dd></div>
-      <div><dt>Enterprise SaaS</dt><dd>Multi-tenant architecture, business workflows and complex financial logic.</dd></div>
-    </dl>
-    <div class="finder" id="finder" hidden>
-      <div class="finder-ask">
-        <label for="tech-search">Which technology are you looking for?</label>
-        <input id="tech-search" type="search" autocomplete="off" spellcheck="false">
+    <p>Four areas of focus and the tools behind them. Choose an area or a tool to see where it was used.</p>
+  </div>
+  <div class="wrap skills">
+    <ol class="focus">
+      <li><a class="focus-item" href="#plux" data-project="plux">
+        <span class="focus-num" aria-hidden="true">01</span>
+        <strong>Financial engineering</strong>
+        <span class="focus-desc">Digital asset custody, ledger integrity, reconciliation and security.</span>
+        <span class="focus-link">See it in PLUX <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+      </a></li>
+      <li><a class="focus-item" href="#ai-task" data-project="ai-task">
+        <span class="focus-num" aria-hidden="true">02</span>
+        <strong>Agentic AI</strong>
+        <span class="focus-desc">LLM orchestration, tool calling, contextual analysis and structured outputs.</span>
+        <span class="focus-link">See it in AI Task Management <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+      </a></li>
+      <li><a class="focus-item" href="#digi-job" data-project="digi-job">
+        <span class="focus-num" aria-hidden="true">03</span>
+        <strong>Distributed systems</strong>
+        <span class="focus-desc">Microservices, messaging, reusable services and asynchronous processing.</span>
+        <span class="focus-link">See it in Digi-job <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+      </a></li>
+      <li><a class="focus-item" href="#dts-lawfirm" data-project="dts-lawfirm">
+        <span class="focus-num" aria-hidden="true">04</span>
+        <strong>Enterprise SaaS</strong>
+        <span class="focus-desc">Multi-tenant architecture, business workflows and complex financial logic.</span>
+        <span class="focus-link">See it in DTS-Lawfirm <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+      </a></li>
+    </ol>
+    <div class="toolkit" id="toolkit" hidden>
+      <div class="toolkit-side">
+        <h3 class="toolkit-title">Toolkit</h3>
+        <label class="search" for="tech-search"><span>Find a tool</span>
+          <span class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="tech-search" type="search" autocomplete="off" spellcheck="false"></span>
+        </label>
         <p class="finder-result" id="finder-result" role="status"></p>
       </div>
-      <div class="chips" id="chips" role="group" aria-label="Technologies"></div>
+      <div class="toolkit-main">
+        <div class="filters" id="filters" role="group" aria-label="Show tools by area"></div>
+        <p class="tool-count" id="tool-count"></p>
+        <div class="chips" id="chips" role="group" aria-label="Tools"></div>
+      </div>
     </div>
     <dl class="tools">
-      <div><dt>Leadership</dt><dd>Technology strategy, solution architecture, mentoring, stakeholder management, Agile, Scrum, Lean, Waterfall</dd></div>
-      <div><dt>Languages and web</dt><dd>JavaScript, TypeScript, PHP, Rust, HTML, CSS, Sass, Node.js, AJAX, jQuery, Axios</dd></div>
+      <div><dt>Leadership</dt><dd>Technology strategy, Solution architecture, Mentoring, Stakeholder management, Agile, Scrum, Lean, Waterfall</dd></div>
+      <div><dt>Languages and web</dt><dd>JavaScript, TypeScript, PHP, Rust, HTML, CSS, Sass, Node.js, Bun, AJAX, jQuery, Axios</dd></div>
       <div><dt>Frameworks</dt><dd>NestJS, AdonisJS, Laravel, CodeIgniter, Vue.js, Nuxt.js, React, Next.js, SvelteKit, Tailwind CSS, Pinia, Redux Toolkit, Zustand</dd></div>
-      <div><dt>Databases</dt><dd>PostgreSQL, MySQL, MariaDB, MongoDB, DynamoDB</dd></div>
+      <div><dt>Data and messaging</dt><dd>PostgreSQL, MySQL, MariaDB, MongoDB, DynamoDB, Prisma, Redis, RabbitMQ, BullMQ</dd></div>
+      <div><dt>AI and automation</dt><dd>OpenAI, LangChain, LangGraph, Codex, Model Context Protocol (MCP), RAG, CAG, Vector databases, Zapier, n8n</dd></div>
       <div><dt>Cloud</dt><dd>AWS (EC2, S3, MediaConvert, SNS, SQS, ECS, ECR, Elastic Load Balancing, Auto Scaling, VPC), Docker, Nginx, Apache, Linux</dd></div>
       <div><dt>DevOps</dt><dd>Jenkins, GitHub Actions, AWS CodePipeline, Git, GitHub, GitLab, Bitbucket, AWS CodeCommit</dd></div>
+      <div><dt>Security and custody</dt><dd>Cobo, MPC, PASETO</dd></div>
     </dl>
   </div>
 </section>
 </main>
+
+<dialog class="project modal" id="plux-detail" data-card="plux" aria-labelledby="plux-title">
+  <div class="modal-top"><button class="modal-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="banner"><svg class="art" viewBox="0 0 420 200" aria-hidden="true">
+    <rect class="paper nudge" x="150" y="40" width="96" height="44" rx="6"/><path class="ink thin nudge" d="M164 56H204"/>
+    <rect class="tan" x="128" y="66" width="148" height="96" rx="14"/><rect class="paper" x="236" y="96" width="56" height="34" rx="10"/><circle class="ink" cx="256" cy="113" r="3"/>
+    <rect class="green" x="40" y="146" width="66" height="16" rx="8"/><rect class="tan" x="46" y="128" width="66" height="16" rx="8"/><rect class="green" x="40" y="110" width="66" height="16" rx="8"/>
+    <path class="ink thin" d="M330 54L362 106L314 136Z"/><circle class="green" cx="330" cy="54" r="13"/><circle class="tan" cx="362" cy="106" r="13"/><circle class="paper" cx="314" cy="136" r="13"/>
+  </svg></div>
+  <div class="sheet">
+    <div class="detail-head">
+      <h3 id="plux-title" class="project-title">PLUX</h3>
+      <p class="detail-sub">Digital asset wallet and financial technology platform. Ongoing.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Year</dt><dd>Ongoing</dd></div>
+      <div><dt>Role</dt><dd>Technical lead: architecture and hands-on backend</dd></div>
+      <div><dt>Target audience</dt><dd>People holding and moving digital assets, and the operations team that keeps their balances right</dd></div>
+    </dl>
+    <section class="detail-sec" aria-labelledby="plux-s1"><h4 id="plux-s1">Project overview</h4>
+      <div><p>A digital asset wallet and financial technology platform covering deposits, withdrawals, portfolio management, financial accounting and earning products.</p></div>
+    </section>
+    <section class="detail-sec" aria-labelledby="plux-s2"><h4 id="plux-s2">Scope</h4>
+      <div><p>Deposits, withdrawals, portfolio management, financial accounting, earning products and the move to MPC wallets.</p></div>
+    </section>
+    <section class="detail-sec" aria-labelledby="plux-s3"><h4 id="plux-s3">Problem</h4>
+      <div><p>Moving from traditional custodial infrastructure to Multi-Party Computation (MPC) changes who holds the keys. Every deposit, withdrawal and balance has to stay correct while the infrastructure underneath it changes.</p></div>
+    </section>
+    <section class="detail-sec ask" aria-labelledby="plux-s4"><h4 id="plux-s4">The question</h4>
+      <div><p class="question">How do you change who holds the keys and keep every balance right?</p></div>
+    </section>
+    <section class="detail-sec" aria-labelledby="plux-s5"><h4 id="plux-s5">Solution</h4>
+      <div><p>A backend where background jobs process each movement, a ledger records it, and reconciliation checks the ledger against both custodial and MPC wallets. Application-specific wallets and AI-assisted engineering workflows support the migration.</p></div>
+    </section>
+    <section class="detail-sec" aria-labelledby="plux-s6"><h4 id="plux-s6">Tech stack</h4>
+      <div>
+        <dl class="tech stack-groups">
+          <div><dt>Backend</dt><dd><ul class="stack"><li class="t-backend">NestJS</li><li class="t-backend">TypeScript</li><li class="t-backend">Bun</li></ul></dd></div>
+          <div><dt>Data and messaging</dt><dd><ul class="stack"><li class="t-data">PostgreSQL</li><li class="t-data">Prisma</li><li class="t-data">BullMQ</li><li class="t-data">Redis</li></ul></dd></div>
+          <div><dt>AI</dt><dd><ul class="stack"><li class="t-ai">Codex</li></ul></dd></div>
+          <div><dt>Cloud</dt><dd><ul class="stack"><li class="t-cloud">Docker</li></ul></dd></div>
+          <div><dt>Security and custody</dt><dd><ul class="stack"><li class="t-security">Cobo</li><li class="t-security">MPC</li><li class="t-security">PASETO</li></ul></dd></div>
+      </dl>
+      </div>
+    </section>
+    <section class="detail-sec flow-sec" aria-labelledby="plux-s7"><h4 id="plux-s7">How it works</h4>
+      <div>
+        <div class="project-visuals">
+          <div class="system" data-system>
+            <div class="lanes" aria-hidden="true" data-edges="dep-api wd-api earn-api api-queue api-ledger queue-ledger ledger-recon recon-cust recon-mpc">
+              <div class="lane"><span data-n="dep">Deposits</span><span data-n="wd">Withdrawals</span><span data-n="earn">Earning products</span></div>
+              <div class="lane"><span data-n="api">Backend API</span></div>
+              <div class="lane"><span data-n="queue">Job queue</span><span data-n="ledger">Ledger</span></div>
+              <div class="lane"><span data-n="recon">Reconciliation</span></div>
+              <div class="lane"><span data-n="cust">Custodial wallets</span><span data-n="mpc">MPC wallets</span></div>
+            </div>
+            <div class="trace">
+              <div class="trace-head"><h5>Follow a deposit</h5></div>
+              <ol>
+                <li data-on="dep api">A deposit reaches the backend</li>
+                <li data-on="queue">A background job processes it</li>
+                <li data-on="ledger">The ledger records the movement</li>
+                <li data-on="recon ledger cust mpc">Reconciliation checks the ledger against the wallets</li>
+              </ol>
+            </div>
+          </div>
+          <!-- SCREENSHOT: replace this div with
+               <img class="shot" src="assets/projects/plux.webp" width="1600" height="1000" loading="lazy" alt="Describe the screen"> -->
+          <div class="shot shot-empty" hidden><p>PLUX screenshot<br>1600 × 1000</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="detail-sec" aria-labelledby="plux-s8"><h4 id="plux-s8">Reflection as assigned developer</h4>
+      <div><p><span class="todo">Add Ronnel’s reflection: what he learned, what he would do differently, or what he is proud of.</span></p></div>
+    </section>
+    <div class="modal-foot"><button class="next-work" type="button"></button></div>
+  </div>
+</dialog>
+
+<dialog class="project modal" id="ai-task-detail" data-card="ai-task" aria-labelledby="ai-task-title">
+  <div class="modal-top"><button class="modal-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="banner"><svg class="art" viewBox="0 0 420 200" aria-hidden="true">
+    <rect class="paper" x="40" y="34" width="150" height="132" rx="10"/>
+    <rect class="tan" x="56" y="54" width="18" height="18" rx="4"/><path class="ink thin" d="M60 63L64 67L71 58M86 63H172"/>
+    <rect class="paper" x="56" y="91" width="18" height="18" rx="4"/><path class="ink thin" d="M86 100H160"/>
+    <rect class="paper" x="56" y="128" width="18" height="18" rx="4"/><path class="ink thin" d="M86 137H168"/>
+    <path class="ink" d="M218 166H372"/><rect class="green" x="230" y="96" width="30" height="70" rx="4"/><rect class="tan" x="276" y="70" width="30" height="96" rx="4"/><rect class="paper" x="322" y="118" width="30" height="48" rx="4"/>
+    <path class="tan nudge" d="M352 24Q354 42 372 44Q354 46 352 64Q350 46 332 44Q350 42 352 24Z"/>
+  </svg></div>
+  <div class="sheet">
+    <div class="detail-head">
+      <h3 id="ai-task-title" class="project-title">AI Task Management</h3>
+      <p class="detail-sub">Workforce and project management platform.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Year</dt><dd><span class="todo">Add year</span></dd></div>
+      <div><dt>Role</dt><dd><span class="todo">Add Ronnel’s role</span></dd></div>
+      <div><dt>Target audience</dt><dd>Project managers and team leads planning work across their teams</dd></div>
+    </dl>
+    <section class="detail-sec" aria-labelledby="ai-task-s1"><h4 id="ai-task-s1">Project overview</h4>
+      <div><p>A multi-tenant project and workforce management platform that connects HRIS and Jira with specialized AI agents.</p></div>
+    </section>
+    <section class="detail-sec" aria-labelledby="ai-task-s2"><h4 id="ai-task-s2">Scope</h4>
+      <div><p>Workload assessment, task estimation, acceptance criteria, end-of-day analysis, and HRIS and Jira integration across tenants.</p></div>
+    </section>
+    <section class="detail-sec" aria-labelledby="ai-task-s3"><h4 id="ai-task-s3">Problem</h4>
+      <div><p>Team capacity lives in the HR system and the work lives in Jira. Knowing how much a team can really take on means piecing the two together by hand.</p></div>
+    </section>
+    <section class="detail-sec ask" aria-labelledby="ai-task-s4"><h4 id="ai-task-s4">The question</h4>
+      <div><p class="question">How much work can this team really take on?</p></div>
+    </section>
+    <section class="detail-sec" aria-labelledby="ai-task-s5"><h4 id="ai-task-s5">Solution</h4>
+      <div><p>Specialized AI agents read both sources to assess workload, estimate tasks, write acceptance criteria and analyze the end of each day. They use tool-based reasoning, memory and embeddings, and return structured outputs the platform can use.</p></div>
+    </section>
+    <section class="detail-sec" aria-labelledby="ai-task-s6"><h4 id="ai-task-s6">Tech stack</h4>
+      <div>
+        <dl class="tech stack-groups">
+          <div><dt>Backend</dt><dd><ul class="stack"><li class="t-backend">NestJS</li><li class="t-backend">TypeScript</li></ul></dd></div>
+          <div><dt>Frontend</dt><dd><ul class="stack"><li class="t-frontend">Next.js</li></ul></dd></div>
+          <div><dt>Data and messaging</dt><dd><ul class="stack"><li class="t-data">PostgreSQL</li><li class="t-data">Prisma</li><li class="t-data">RabbitMQ</li><li class="t-data">Redis</li></ul></dd></div>
+          <div><dt>AI</dt><dd><ul class="stack"><li class="t-ai">LangChain</li><li class="t-ai">LangGraph</li><li class="t-ai">OpenAI</li></ul></dd></div>
+          <div><dt>Cloud</dt><dd><ul class="stack"><li class="t-cloud">Docker</li></ul></dd></div>
+      </dl>
+      </div>
+    </section>
+    <section class="detail-sec flow-sec" aria-labelledby="ai-task-s7"><h4 id="ai-task-s7">How it works</h4>
+      <div>
+        <div class="project-visuals">
+          <div class="system" data-system>
+            <div class="lanes" aria-hidden="true" data-edges="hris-tools jira-tools hris-mem jira-mem tools-load tools-est mem-crit mem-eod load-out est-out crit-out eod-out">
+              <div class="lane"><span data-n="hris">HRIS</span><span data-n="jira">Jira</span></div>
+              <div class="lane"><span data-n="tools">Tool calling</span><span data-n="mem">Memory and embeddings</span></div>
+              <div class="lane"><span data-n="load">Workload agent</span><span data-n="est">Estimation agent</span><span data-n="crit">Criteria agent</span><span data-n="eod">End-of-day agent</span></div>
+              <div class="lane"><span data-n="out">Structured output</span></div>
+            </div>
+            <div class="trace">
+              <div class="trace-head"><h5>Follow a task</h5></div>
+              <ol>
+                <li data-on="hris jira">People and task data come from HRIS and Jira</li>
+                <li data-on="tools mem">Agents gather context with tools and memory</li>
+                <li data-on="load est crit">They weigh workload, estimate and draft criteria</li>
+                <li data-on="out eod">Results return in a structure the platform can use</li>
+              </ol>
+            </div>
+          </div>
+          <!-- SCREENSHOT: assets/projects/ai-task-management.webp (same img markup as PLUX) -->
+          <div class="shot shot-empty" hidden><p>AI Task Management screenshot<br>1600 × 1000</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="detail-sec" aria-labelledby="ai-task-s8"><h4 id="ai-task-s8">Reflection as assigned developer</h4>
+      <div><p><span class="todo">Add Ronnel’s reflection: what he learned, what he would do differently, or what he is proud of.</span></p></div>
+    </section>
+    <div class="modal-foot"><button class="next-work" type="button"></button></div>
+  </div>
+</dialog>
+
+<dialog class="project modal" id="digi-job-detail" data-card="digi-job" aria-labelledby="digi-job-title">
+  <div class="modal-top"><button class="modal-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="banner"><svg class="art" viewBox="0 0 420 200" aria-hidden="true">
+    <rect class="paper" x="46" y="32" width="104" height="136" rx="8"/><circle class="tan" cx="76" cy="64" r="15"/><path class="ink thin" d="M102 58H134M102 72H126M62 100H134M62 116H134M62 132H116"/>
+    <path class="ink nudge" d="M170 100H220M206 86L220 100L206 114"/>
+    <rect class="paper" x="240" y="32" width="114" height="136" rx="8"/><path class="ink thin" d="M256 58H338M256 74H338M256 90H312"/>
+    <path class="ink thin" d="M258 140C266 126 274 150 282 136S296 146 306 134"/><circle class="green" cx="334" cy="140" r="18"/><path class="ink thin" d="M326 140L332 146L343 134"/>
+  </svg></div>
+  <div class="sheet">
+    <div class="detail-head">
+      <h3 id="digi-job-title" class="project-title">Digi-job</h3>
+      <p class="detail-sub">Talent and workforce management platform.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Year</dt><dd><span class="todo">Add year</span></dd></div>
+      <div><dt>Role</dt><dd><span class="todo">Add Ronnel’s role</span></dd></div>
+      <div><dt>Target audience</dt><dd>Businesses hiring talent, professionals looking for work, and the admins who run the platform</dd></div>
+    </dl>
+    <section class="detail-sec" aria-labelledby="digi-job-s1"><h4 id="digi-job-s1">Project overview</h4>
+      <div><p>A microservices talent platform connecting businesses and professionals, from recruitment through to contracts and workforce operations.</p></div>
+    </section>
+    <section class="detail-sec" aria-labelledby="digi-job-s2"><h4 id="digi-job-s2">Scope</h4>
+      <div><p>Recruitment, screening, matching, contracts and workforce operations, with client, talent and admin portals.</p></div>
+    </section>
+    <section class="detail-sec" aria-labelledby="digi-job-s3"><h4 id="digi-job-s3">Problem</h4>
+      <div><p>Recruitment, screening, contracts and day-to-day workforce operations usually sit in separate tools, so the same details get entered again at every step.</p></div>
+    </section>
+    <section class="detail-sec ask" aria-labelledby="digi-job-s4"><h4 id="digi-job-s4">The question</h4>
+      <div><p class="question">How does someone get from resume to contract in one place?</p></div>
+    </section>
+    <section class="detail-sec" aria-labelledby="digi-job-s5"><h4 id="digi-job-s5">Solution</h4>
+      <div><p>Separate services handle each stage and talk to each other through a message broker. Clients, talent and admins each get their own portal, and AI parses resumes so screening and matching start from structured data.</p></div>
+    </section>
+    <section class="detail-sec" aria-labelledby="digi-job-s6"><h4 id="digi-job-s6">Tech stack</h4>
+      <div>
+        <dl class="tech stack-groups">
+          <div><dt>Backend</dt><dd><ul class="stack"><li class="t-backend">NestJS</li><li class="t-backend">TypeScript</li></ul></dd></div>
+          <div><dt>Frontend</dt><dd><ul class="stack"><li class="t-frontend">Next.js</li><li class="t-frontend">React</li></ul></dd></div>
+          <div><dt>Data and messaging</dt><dd><ul class="stack"><li class="t-data">PostgreSQL</li><li class="t-data">Prisma</li><li class="t-data">RabbitMQ</li><li class="t-data">Redis</li></ul></dd></div>
+          <div><dt>AI</dt><dd><ul class="stack"><li class="t-ai">OpenAI</li></ul></dd></div>
+          <div><dt>Cloud</dt><dd><ul class="stack"><li class="t-cloud">AWS</li><li class="t-cloud">Docker</li></ul></dd></div>
+      </dl>
+      </div>
+    </section>
+    <section class="detail-sec flow-sec" aria-labelledby="digi-job-s7"><h4 id="digi-job-s7">How it works</h4>
+      <div>
+        <div class="project-visuals">
+          <div class="system" data-system>
+            <div class="lanes" aria-hidden="true" data-edges="client-mq talent-mq admin-mq mq-parse mq-match parse-match match-contract contract-ops">
+              <div class="lane"><span data-n="client">Client portal</span><span data-n="talent">Talent portal</span><span data-n="admin">Admin portal</span></div>
+              <div class="lane"><span data-n="mq">Message broker</span></div>
+              <div class="lane"><span data-n="parse">Resume parsing</span><span data-n="match">Screening and matching</span></div>
+              <div class="lane"><span data-n="contract">Contracts</span><span data-n="ops">Workforce operations</span></div>
+            </div>
+            <div class="trace">
+              <div class="trace-head"><h5>Follow an application</h5></div>
+              <ol>
+                <li data-on="talent">A professional shares a resume</li>
+                <li data-on="mq parse">A message hands it to AI parsing</li>
+                <li data-on="match client">Screening and matching connect them to a business</li>
+                <li data-on="contract ops">A contract leads into day-to-day operations</li>
+              </ol>
+            </div>
+          </div>
+          <!-- SCREENSHOT: assets/projects/digi-job.webp (same img markup as PLUX) -->
+          <div class="shot shot-empty" hidden><p>Digi-job screenshot<br>1600 × 1000</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="detail-sec" aria-labelledby="digi-job-s8"><h4 id="digi-job-s8">Reflection as assigned developer</h4>
+      <div><p><span class="todo">Add Ronnel’s reflection: what he learned, what he would do differently, or what he is proud of.</span></p></div>
+    </section>
+    <div class="modal-foot"><button class="next-work" type="button"></button></div>
+  </div>
+</dialog>
+
+<dialog class="project modal" id="dts-lawfirm-detail" data-card="dts-lawfirm" aria-labelledby="dts-lawfirm-title">
+  <div class="modal-top"><button class="modal-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="banner"><svg class="art" viewBox="0 0 420 200" aria-hidden="true">
+    <circle class="paper" cx="62" cy="82" r="32"/><path class="ink thin" d="M62 82V62M62 82H78"/>
+    <path class="ink" d="M200 56V160M140 68H260"/><rect class="tan" x="166" y="156" width="68" height="12" rx="4"/><circle class="paper" cx="200" cy="56" r="8"/>
+    <g class="nudge"><path class="ink thin" d="M140 68L120 118M140 68L160 118"/><path class="tan" d="M112 118H168Q140 148 112 118Z"/></g>
+    <path class="ink thin" d="M260 68L240 118M260 68L280 118"/><path class="green" d="M232 118H288Q260 148 232 118Z"/>
+    <rect class="paper" x="314" y="40" width="66" height="90" rx="6"/><path class="ink thin" d="M326 60H368M326 74H360M326 88H368"/><path class="ink" d="M326 110H368"/>
+  </svg></div>
+  <div class="sheet">
+    <div class="detail-head">
+      <h3 id="dts-lawfirm-title" class="project-title">DTS-Lawfirm</h3>
+      <p class="detail-sub">Legal practice management platform.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Year</dt><dd><span class="todo">Add year</span></dd></div>
+      <div><dt>Role</dt><dd><span class="todo">Add Ronnel’s role</span></dd></div>
+      <div><dt>Target audience</dt><dd>Law firms: lawyers, support staff and the finance team who bill clients</dd></div>
+    </dl>
+    <section class="detail-sec" aria-labelledby="dts-lawfirm-s1"><h4 id="dts-lawfirm-s1">Project overview</h4>
+      <div><p>A multi-tenant enterprise platform that brings a law firm’s clients, cases, contracts, timesheets, billing and invoicing into one place.</p></div>
+    </section>
+    <section class="detail-sec" aria-labelledby="dts-lawfirm-s2"><h4 id="dts-lawfirm-s2">Scope</h4>
+      <div><p>Client and case management, contracts, timesheets, billing and invoicing, on web and mobile, in several languages.</p></div>
+    </section>
+    <section class="detail-sec" aria-labelledby="dts-lawfirm-s3"><h4 id="dts-lawfirm-s3">Problem</h4>
+      <div><p>When cases, hours and invoices live in different places, billing depends on matching them up by hand, and mistakes end up on the invoice.</p></div>
+    </section>
+    <section class="detail-sec ask" aria-labelledby="dts-lawfirm-s4"><h4 id="dts-lawfirm-s4">The question</h4>
+      <div><p class="question">How do cases, hours and invoices stay in agreement?</p></div>
+    </section>
+    <section class="detail-sec" aria-labelledby="dts-lawfirm-s5"><h4 id="dts-lawfirm-s5">Solution</h4>
+      <div><p>One platform where hours are logged against cases and flow straight into billing. It handles complex financial calculations, tenant-aware access and multilingual workflows on web and mobile.</p></div>
+    </section>
+    <section class="detail-sec" aria-labelledby="dts-lawfirm-s6"><h4 id="dts-lawfirm-s6">Tech stack</h4>
+      <div>
+        <dl class="tech stack-groups">
+          <div><dt>Backend</dt><dd><ul class="stack"><li class="t-backend">NestJS</li><li class="t-backend">Node.js</li><li class="t-backend">TypeScript</li></ul></dd></div>
+          <div><dt>Frontend</dt><dd><ul class="stack"><li class="t-frontend">SvelteKit</li></ul></dd></div>
+          <div><dt>Data and messaging</dt><dd><ul class="stack"><li class="t-data">PostgreSQL</li><li class="t-data">Prisma</li></ul></dd></div>
+          <div><dt>Cloud</dt><dd><ul class="stack"><li class="t-cloud">AWS</li></ul></dd></div>
+      </dl>
+      </div>
+    </section>
+    <section class="detail-sec flow-sec" aria-labelledby="dts-lawfirm-s7"><h4 id="dts-lawfirm-s7">How it works</h4>
+      <div>
+        <div class="project-visuals">
+          <div class="system" data-system>
+            <div class="lanes" aria-hidden="true" data-edges="web-tenant mob-tenant tenant-case tenant-con tenant-time con-bill time-bill bill-inv">
+              <div class="lane"><span data-n="web">Web app</span><span data-n="mob">Mobile app</span></div>
+              <div class="lane"><span data-n="tenant">Tenant-aware access</span></div>
+              <div class="lane"><span data-n="case">Clients and cases</span><span data-n="con">Contracts</span><span data-n="time">Timesheets</span></div>
+              <div class="lane"><span data-n="bill">Billing</span><span data-n="inv">Invoicing</span></div>
+            </div>
+            <div class="trace">
+              <div class="trace-head"><h5>Follow an hour of work</h5></div>
+              <ol>
+                <li data-on="web mob tenant">Someone signs in to their own firm’s workspace</li>
+                <li data-on="case time">They log an hour against a case</li>
+                <li data-on="con bill">Billing calculates what is owed</li>
+                <li data-on="inv">The client receives an invoice</li>
+              </ol>
+            </div>
+          </div>
+          <!-- SCREENSHOT: assets/projects/dts-lawfirm.webp (same img markup as PLUX) -->
+          <div class="shot shot-empty" hidden><p>DTS-Lawfirm screenshot<br>1600 × 1000</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="detail-sec" aria-labelledby="dts-lawfirm-s8"><h4 id="dts-lawfirm-s8">Reflection as assigned developer</h4>
+      <div><p><span class="todo">Add Ronnel’s reflection: what he learned, what he would do differently, or what he is proud of.</span></p></div>
+    </section>
+    <div class="modal-foot"><button class="next-work" type="button"></button></div>
+  </div>
+</dialog>
 
 <footer class="contact" id="contact">
   <div class="wrap">
