@@ -165,19 +165,6 @@ const tabset = (tabs, panels, changed = () => {}) => {
 
   // The notebook and coffee loops rest while the desk is off screen.
   new IntersectionObserver(([entry]) => scene.classList.toggle('still', !entry.isIntersecting)).observe(scene);
-
-  // Depth: nearer objects shift further as the pointer moves.
-  if (!hover) return;
-  const layers = [...scene.querySelectorAll('[data-depth]')].map((g) => ({ g, depth: Number(g.dataset.depth) }));
-  let goal = 0, now = 0, frame = 0;
-  const tick = () => {
-    now += (goal - now) * 0.08;
-    layers.forEach(({ g, depth }) => g.setAttribute('transform', `translate(${(-now * depth).toFixed(2)} 0)`));
-    frame = Math.abs(goal - now) > 0.002 ? requestAnimationFrame(tick) : 0;
-  };
-  const move = (value) => { goal = value; if (!frame) frame = requestAnimationFrame(tick); };
-  band.addEventListener('pointermove', (event) => move((event.clientX / innerWidth) * 2 - 1));
-  band.addEventListener('pointerleave', () => move(0));
 })();
 
 /* Navigation: mark the section being read. */
