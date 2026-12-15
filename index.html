@@ -19,17 +19,21 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-nav">
-  <nav aria-label="Main">
-    <a href="#work">Work</a>
-    <a href="#experience">Experience</a>
-    <a href="#skills">Skills</a>
-    <a href="#contact">Contact</a>
-  </nav>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Ronnel Suan, back to top">
+      <span class="logo-mark" aria-hidden="true">RS</span>
+      <span class="logo-name">Ronnel Suan</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+    </nav>
+    <a class="btn talk" href="#contact">Let’s talk</a>
+  </div>
 </header>
 
 <div class="hero-band" id="top">
-  <div class="wrap site-name"><a class="name" href="#top">Ronnel Suan</a></div>
-
   <section class="wrap hero" aria-labelledby="hero-title">
     <div class="hero-copy">
       <h1 id="hero-title">
@@ -116,20 +120,108 @@
 
 <main id="main" tabindex="-1">
 
+<section class="expertise wrap" id="expertise" aria-labelledby="expertise-title">
+  <div class="expertise-head">
+    <h2 id="expertise-title"><span>Technical depth.</span> <span>Delivery perspective.</span></h2>
+    <p>A full product view spanning architecture, software engineering, cloud operations, AI enablement, quality, and stakeholder delivery.</p>
+  </div>
+  <div class="expertise-grid" id="expertise-grid">
+    <div class="tabs" role="tablist" aria-label="Core expertise" hidden>
+      <button class="tab" type="button" role="tab" id="tab-lead" aria-controls="panel-lead"><span class="tab-name">Product &amp; engineering leadership</span><span class="tab-tech">Agile, UAT, Mentoring</span></button>
+      <button class="tab" type="button" role="tab" id="tab-backend" aria-controls="panel-backend"><span class="tab-name">Backend architecture &amp; APIs</span><span class="tab-tech">Node.js, NestJS, PostgreSQL</span></button>
+      <button class="tab" type="button" role="tab" id="tab-cloud" aria-controls="panel-cloud"><span class="tab-name">Cloud, DevOps &amp; CI/CD</span><span class="tab-tech">AWS, Docker, GitHub Actions</span></button>
+      <button class="tab" type="button" role="tab" id="tab-ai" aria-controls="panel-ai"><span class="tab-name">AI &amp; LLM integration</span><span class="tab-tech">OpenAI, LangChain, LangGraph</span></button>
+    </div>
+    <div class="stage">
+      <article class="lead-panel" id="panel-lead">
+        <div><svg class="art board" viewBox="0 0 440 300" role="group" aria-label="Planning board">
+          <path class="b-leg" d="M112 262L92 296M328 262L348 296"/>
+          <rect class="b-frame" x="3" y="3" width="434" height="262" rx="12"/>
+          <rect class="b-face" x="14" y="14" width="412" height="240" rx="5"/>
+          <path class="b-rule" d="M151 28V242M289 28V242"/>
+          <g class="b-title" aria-hidden="true"><text x="23" y="38">Plan</text><text x="160" y="38">Build</text><text x="298" y="38">Ship</text></g>
+          <g class="note n1" data-note="Roadmap" data-col="0"><rect width="120" height="44" rx="3"/><text x="60" y="28" text-anchor="middle">Roadmap</text></g><g class="note n2" data-note="Sprint" data-col="1"><rect width="120" height="44" rx="3"/><text x="60" y="28" text-anchor="middle">Sprint</text></g><g class="note n3" data-note="Mentoring" data-col="1"><rect width="120" height="44" rx="3"/><text x="60" y="28" text-anchor="middle">Mentoring</text></g><g class="note n1" data-note="UAT" data-col="2"><rect width="120" height="44" rx="3"/><text x="60" y="28" text-anchor="middle">UAT</text></g>
+        </svg>
+          <p class="board-hint" hidden>Select a note to move it along the board.</p></div>
+        <div>
+          <h3>Product &amp; engineering leadership</h3>
+          <p>Sprint direction, UAT support, stakeholder communication, mentoring, roadmap alignment, and production readiness.</p>
+          <p class="tech">Agile, UAT, Mentoring</p>
+        </div>
+      </article>
+      <article class="lead-panel" id="panel-backend">
+        <div><svg class="art" viewBox="0 0 440 300" aria-hidden="true">
+          <path class="wire" d="M122 138H168M272 138H326M168 166H122M326 166H272"/>
+          <rect class="paper" x="6" y="92" width="116" height="116" rx="9"/><path class="ink" d="M6 116H122"/><path class="ink thin" d="M18 104H19M28 104H29M38 104H39"/><path class="ink draw late" pathLength="1" d="M42 162L58 178L88 144"/>
+          <rect class="tan" x="168" y="74" width="104" height="152" rx="9"/><g><rect class="paper" x="180" y="88" width="80" height="34" rx="4"/><rect class="paper" x="180" y="133" width="80" height="34" rx="4"/><rect class="paper" x="180" y="178" width="80" height="34" rx="4"/></g><path class="ink thin" d="M214 105H248M214 150H248M214 195H248"/><g class="lights"><circle cx="195" cy="105" r="5"/><circle cx="195" cy="150" r="5"/><circle cx="195" cy="195" r="5"/></g>
+          <path class="green" d="M326 100V202C326 226 432 226 432 202V100"/><ellipse class="paper" cx="379" cy="100" rx="53" ry="17"/><path class="ink" d="M326 134C326 158 432 158 432 134M326 168C326 192 432 192 432 168"/>
+          <circle class="packet" r="8"/>
+        </svg></div>
+        <div>
+          <h3>Backend architecture &amp; APIs</h3>
+          <p>Service architecture, API design, integrations, databases, security, and scalable backend delivery.</p>
+          <p class="tech">Node.js, NestJS, PostgreSQL</p>
+        </div>
+      </article>
+      <article class="lead-panel" id="panel-cloud">
+        <div><svg class="art" viewBox="0 0 440 300" aria-hidden="true">
+          <path class="wire" d="M120 178H176M236 178H286"/>
+          <rect class="paper" x="6" y="124" width="114" height="108" rx="9"/><path class="ink" d="M6 148H120M46 176L32 190L46 204M80 176L94 190L80 204M69 170L57 210"/>
+          <circle class="tan" cx="206" cy="178" r="30"/><path class="ink draw" pathLength="1" d="M192 179L202 189L221 167"/>
+          <path class="paper" d="M306 122C276 122 272 84 302 80C304 46 354 38 368 66C398 54 424 78 412 98C430 108 422 122 408 122Z"/><path class="ink" d="M356 112V84M344 95L356 83L368 95"/>
+          <g class="crates"><g><rect class="green" x="290" y="196" width="66" height="44" rx="4"/><path class="ink thin" d="M306 206V230M323 206V230M340 206V230"/></g><g><rect class="tan" x="364" y="196" width="66" height="44" rx="4"/><path class="ink thin" d="M380 206V230M397 206V230M414 206V230"/></g><g><rect class="paper" x="327" y="148" width="66" height="44" rx="4"/><path class="ink thin" d="M343 158V182M360 158V182M377 158V182"/></g></g>
+          <path class="wire" d="M282 246H436"/>
+        </svg></div>
+        <div>
+          <h3>Cloud, DevOps &amp; CI/CD</h3>
+          <p>AWS infrastructure, containers, deployment automation, code quality gates, and release discipline.</p>
+          <p class="tech">AWS, Docker, GitHub Actions</p>
+        </div>
+      </article>
+      <article class="lead-panel" id="panel-ai">
+        <div><svg class="art" viewBox="0 0 440 300" aria-hidden="true">
+          <path class="wire draw" pathLength="1" d="M118 110H166"/><path class="wire draw d2" pathLength="1" d="M118 238C152 238 148 176 172 166"/><path class="wire draw d2" pathLength="1" d="M322 238C288 238 292 176 268 166"/><path class="wire draw d3" pathLength="1" d="M274 110H320"/>
+          <path class="paper" d="M16 64H108Q118 64 118 74V138Q118 148 108 148H52L34 166V148H16Q6 148 6 138V74Q6 64 16 64Z"/><text class="mark" x="62" y="122" text-anchor="middle">?</text>
+          <g class="model"><rect class="green" x="166" y="62" width="108" height="108" rx="16"/><path class="ink" d="M194 92L220 116L248 90M194 142L220 116L248 144M194 92V142"/><g class="dots"><circle cx="194" cy="92" r="8"/><circle cx="248" cy="90" r="8"/><circle cx="220" cy="116" r="10"/><circle cx="194" cy="142" r="8"/><circle cx="248" cy="144" r="8"/></g></g>
+          <path class="tan" d="M62 204H100L118 222V278H62Z"/><path class="ink thin" d="M74 232H106M74 246H106M74 260H94"/>
+          <path class="green" d="M322 216V264C322 282 382 282 382 264V216"/><ellipse class="paper" cx="352" cy="216" rx="30" ry="10"/>
+          <path class="paper" d="M330 64H424Q434 64 434 74V138Q434 148 424 148H406V166L388 148H330Q320 148 320 138V74Q320 64 330 64Z"/><path class="ink draw late" pathLength="1" d="M338 88H414"/><path class="ink draw late" pathLength="1" d="M338 106H414"/><path class="ink draw late" pathLength="1" d="M338 124H386"/>
+        </svg></div>
+        <div>
+          <h3>AI &amp; LLM integration</h3>
+          <p>Generative AI, agentic workflows, RAG patterns, orchestration frameworks, and vector data concepts.</p>
+          <p class="tech">OpenAI, LangChain, LangGraph</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section id="work" aria-labelledby="work-title">
   <div class="wrap section-head">
     <h2 id="work-title">Four systems and the questions behind them</h2>
-    <p>Each diagram is a simplified view. Play it through, or choose a step to see which parts of the system it touches.</p>
+    <p>Choose a project, then follow one thing through its system. The diagrams are simplified.</p>
   </div>
 
-  <article class="project project-dark" id="plux" tabindex="-1">
+  <div class="wrap works" id="works">
+    <div class="picker" role="tablist" aria-label="Projects" hidden>
+      <button type="button" role="tab" id="pick-plux" aria-controls="plux">PLUX</button>
+      <button type="button" role="tab" id="pick-ai-task" aria-controls="ai-task">AI Task Management</button>
+      <button type="button" role="tab" id="pick-digi-job" aria-controls="digi-job">Digi-job</button>
+      <button type="button" role="tab" id="pick-dts-lawfirm" aria-controls="dts-lawfirm">DTS-Lawfirm</button>
+    </div>
+    <div class="works-stage">
+  <article class="project" id="plux" tabindex="-1">
     <div class="project-grid">
       <div class="project-copy">
         <h3>How do you change who holds the keys and keep every balance right?</h3>
         <p class="project-name"><strong>PLUX</strong> Digital asset wallet and financial technology platform. Ongoing.</p>
-        <p>I lead the technical architecture and work hands-on in the backend, covering deposits, withdrawals, portfolio management, financial accounting and earning products.</p>
-        <p>We are moving from traditional custodial infrastructure to Multi-Party Computation (MPC), with the focus on transaction integrity, reconciliation and application-specific wallets.</p>
-        <p class="tech"><span class="vh">Technology: </span>NestJS, TypeScript, Bun, PostgreSQL, Prisma, Cobo, MPC, PASETO, BullMQ, Redis, Docker, Codex</p>
+        <details class="more">
+          <summary>Details and technology</summary>
+          <p>I lead the technical architecture and work hands-on in the backend, covering deposits, withdrawals, portfolio management, financial accounting and earning products.</p>
+          <p>We are moving from traditional custodial infrastructure to Multi-Party Computation (MPC), with the focus on transaction integrity, reconciliation and application-specific wallets.</p>
+          <p class="tech"><span class="vh">Technology: </span>NestJS, TypeScript, Bun, PostgreSQL, Prisma, Cobo, MPC, PASETO, BullMQ, Redis, Docker, Codex</p>
+        </details>
       </div>
       <div class="project-visuals">
         <div class="system" data-system>
@@ -157,14 +249,17 @@
     </div>
   </article>
 
-  <article class="project project-light" id="ai-task" tabindex="-1">
+  <article class="project" id="ai-task" tabindex="-1">
     <div class="project-grid">
       <div class="project-copy">
         <h3>How much work can this team really take on?</h3>
         <p class="project-name"><strong>AI Task Management</strong> Workforce and project management platform.</p>
-        <p>A multi-tenant platform that connects HRIS and Jira with specialized AI agents. They assess workload, estimate tasks, write acceptance criteria and analyze the end of the day.</p>
-        <p>The agents use tool-based reasoning, memory and embeddings, and return structured outputs.</p>
-        <p class="tech"><span class="vh">Technology: </span>LangChain, LangGraph, OpenAI, NestJS, Next.js, TypeScript, PostgreSQL, Prisma, RabbitMQ, Redis, Docker</p>
+        <details class="more">
+          <summary>Details and technology</summary>
+          <p>A multi-tenant platform that connects HRIS and Jira with specialized AI agents. They assess workload, estimate tasks, write acceptance criteria and analyze the end of the day.</p>
+          <p>The agents use tool-based reasoning, memory and embeddings, and return structured outputs.</p>
+          <p class="tech"><span class="vh">Technology: </span>LangChain, LangGraph, OpenAI, NestJS, Next.js, TypeScript, PostgreSQL, Prisma, RabbitMQ, Redis, Docker</p>
+        </details>
       </div>
       <div class="project-visuals">
         <div class="system" data-system>
@@ -190,14 +285,17 @@
     </div>
   </article>
 
-  <article class="project project-sage" id="digi-job" tabindex="-1">
+  <article class="project" id="digi-job" tabindex="-1">
     <div class="project-grid">
       <div class="project-copy">
         <h3>How does someone get from resume to contract in one place?</h3>
         <p class="project-name"><strong>Digi-job</strong> Talent and workforce management platform.</p>
-        <p>A microservices platform connecting businesses and professionals through recruitment, screening, matching, contracts and workforce operations.</p>
-        <p>Clients, talent and admins each have their own portal. AI parses resumes, and services communicate asynchronously.</p>
-        <p class="tech"><span class="vh">Technology: </span>NestJS, Next.js, React, TypeScript, PostgreSQL, Prisma, RabbitMQ, Redis, OpenAI, AWS, Docker</p>
+        <details class="more">
+          <summary>Details and technology</summary>
+          <p>A microservices platform connecting businesses and professionals through recruitment, screening, matching, contracts and workforce operations.</p>
+          <p>Clients, talent and admins each have their own portal. AI parses resumes, and services communicate asynchronously.</p>
+          <p class="tech"><span class="vh">Technology: </span>NestJS, Next.js, React, TypeScript, PostgreSQL, Prisma, RabbitMQ, Redis, OpenAI, AWS, Docker</p>
+        </details>
       </div>
       <div class="project-visuals">
         <div class="system" data-system>
@@ -223,14 +321,17 @@
     </div>
   </article>
 
-  <article class="project project-light" id="dts-lawfirm" tabindex="-1">
+  <article class="project" id="dts-lawfirm" tabindex="-1">
     <div class="project-grid">
       <div class="project-copy">
         <h3>How do cases, hours and invoices stay in agreement?</h3>
         <p class="project-name"><strong>DTS-Lawfirm</strong> Legal practice management platform.</p>
-        <p>A multi-tenant enterprise platform that brings client and case management, contracts, timesheets, billing and invoicing together.</p>
-        <p>It supports complex financial calculations, tenant-aware access and multilingual workflows across web and mobile.</p>
-        <p class="tech"><span class="vh">Technology: </span>NestJS, Node.js, TypeScript, SvelteKit, PostgreSQL, Prisma, AWS</p>
+        <details class="more">
+          <summary>Details and technology</summary>
+          <p>A multi-tenant enterprise platform that brings client and case management, contracts, timesheets, billing and invoicing together.</p>
+          <p>It supports complex financial calculations, tenant-aware access and multilingual workflows across web and mobile.</p>
+          <p class="tech"><span class="vh">Technology: </span>NestJS, Node.js, TypeScript, SvelteKit, PostgreSQL, Prisma, AWS</p>
+        </details>
       </div>
       <div class="project-visuals">
         <div class="system" data-system>
@@ -255,6 +356,9 @@
       </div>
     </div>
   </article>
+    </div>
+    <button class="next-work" type="button" id="next-work" hidden></button>
+  </div>
 </section>
 
 <section class="ai-band" aria-labelledby="ai-title">

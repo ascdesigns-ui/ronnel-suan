@@ -1,69 +1,66 @@
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const el = (tag, props = {}) => Object.assign(document.createElement(tag), props);
 
-/* Headline: Archivo's width and weight axes respond to the pointer. */
+/* Tabs: one panel at a time, with arrow keys, Home and End. */
+const tabset = (tabs, panels, changed = () => {}) => {
+  const select = (index) => {
+    tabs.forEach((tab, i) => {
+      tab.setAttribute('aria-selected', String(i === index));
+      tab.tabIndex = i === index ? 0 : -1;
+      panels[i].classList.toggle('show', i === index);
+    });
+    changed(index);
+  };
+  panels.forEach((panel, i) => {
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', tabs[i].id);
+  });
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(i));
+    tab.addEventListener('keydown', (event) => {
+      const to = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[event.key];
+      if (to === undefined) return;
+      event.preventDefault();
+      const target = (to + tabs.length) % tabs.length;
+      select(target);
+      tabs[target].focus();
+    });
+  });
+  return select;
+};
+
+/* Headline: letters open to full width once on load. The hover lift is in the CSS. */
 (() => {
   const title = document.getElementById('hero-title');
   if (calm.matches) return;
   const text = title.textContent.replace(/\s+/g, ' ').trim();
   const letters = [];
   title.querySelectorAll('.line').forEach((line) => {
-    const chars = [...line.textContent.trim()];
+    const words = line.textContent.trim().split(/\s+/).map((word) => {
+      const rise = el('span', { className: 'rise' });
+      rise.append(...[...word].map((char) => {
+        const span = el('span', { textContent: char });
+        span.style.fontStretch = '66%';
+        letters.push(span);
+        return span;
+      }));
+      const outer = el('span', { className: 'word' });
+      outer.append(rise);
+      return outer;
+    });
     line.setAttribute('aria-hidden', 'true');
-    line.replaceChildren(...chars.map((char) => {
-      const span = el('span', { textContent: char });
-      letters.push({ span, width: 66, goal: 100, x: 0, y: 0 });
-      return span;
-    }));
+    line.replaceChildren(...words.flatMap((word, i) => (i ? [' ', word] : [word])));
   });
   title.prepend(el('span', { className: 'vh', textContent: text }));
 
-  const paint = (l) => {
-    l.span.style.fontStretch = `${l.width.toFixed(1)}%`;
-    l.span.style.fontWeight = Math.round(560 + Math.max(0, l.width - 100) * 5);
+  let width = 66;
+  const open = () => {
+    width += (100 - width) * 0.11;
+    if (width > 99.8) width = 100;
+    letters.forEach((span) => { span.style.fontStretch = width === 100 ? '' : `${width.toFixed(1)}%`; });
+    if (width < 100) requestAnimationFrame(open);
   };
-  // Resting positions, measured once so moving the pointer never forces layout.
-  const measure = () => {
-    letters.forEach((l) => { l.span.style.fontStretch = '100%'; l.span.style.fontWeight = 560; });
-    const box = title.getBoundingClientRect();
-    letters.forEach((l) => {
-      const r = l.span.getBoundingClientRect();
-      l.x = r.left + r.width / 2 - box.left;
-      l.y = r.top + r.height / 2 - box.top;
-    });
-    letters.forEach(paint);
-  };
-  let frame = 0;
-  const tick = () => {
-    frame = 0;
-    let moving = false;
-    letters.forEach((l) => {
-      const gap = l.goal - l.width;
-      if (Math.abs(gap) < 0.2) { if (gap) { l.width = l.goal; paint(l); } return; }
-      l.width += gap * 0.11;
-      paint(l);
-      moving = true;
-    });
-    if (moving) run();
-  };
-  const run = () => { if (!frame) frame = requestAnimationFrame(tick); };
-
-  document.fonts.ready.then(() => { measure(); run(); });
-  addEventListener('resize', measure);
-  if (matchMedia('(hover: hover)').matches) {
-    const hero = document.querySelector('.hero');
-    hero.addEventListener('pointermove', (event) => {
-      const box = title.getBoundingClientRect();
-      const x = event.clientX - box.left;
-      const y = event.clientY - box.top;
-      letters.forEach((l) => {
-        const near = Math.max(0, 1 - Math.hypot(l.x - x, l.y - y) / 190);
-        l.goal = 100 + 25 * near * near * (3 - 2 * near);
-      });
-      run();
-    });
-    hero.addEventListener('pointerleave', () => { letters.forEach((l) => { l.goal = 100; }); run(); });
-  }
+  document.fonts.ready.then(() => requestAnimationFrame(open));
 })();
 
 /* Desk: every object responds to a click, tap or key press. */
@@ -165,12 +162,13 @@ const el = (tag, props = {}) => Object.assign(document.createElement(tag), props
 /* Navigation: mark the section being read. */
 (() => {
   const links = [...document.querySelectorAll('nav a')];
-  const sections = links.map((a) => document.querySelector(a.hash));
+  // Contact is included so no link stays marked once the reader gets there.
+  const sections = [...links.map((a) => document.querySelector(a.hash)), document.getElementById('contact')];
   const update = () => {
     const line = innerHeight * 0.4;
     let current = -1;
     sections.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) current = i; });
-    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) current = links.length - 1;
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) current = sections.length - 1;
     links.forEach((a, i) => (i === current ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
   };
   let queued = false;
@@ -182,6 +180,63 @@ const el = (tag, props = {}) => Object.assign(document.createElement(tag), props
   update();
 })();
 
+/* Navbar: out of the way while reading down, back as soon as the reader scrolls up. */
+(() => {
+  const bar = document.querySelector('.site-nav');
+  // Clamped so the bounce at either end of the page on phones is not read as a direction.
+  const position = () => Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight));
+  let last = position();
+  addEventListener('scroll', () => {
+    const now = position();
+    if (now < 80) bar.classList.remove('away');
+    else if (Math.abs(now - last) < 8) return; // ignore tiny movements
+    else bar.classList.toggle('away', now > last);
+    last = now;
+  }, { passive: true });
+})();
+
+/* Core expertise: hover, tap or use the arrow keys to change the panel. */
+(() => {
+  const grid = document.getElementById('expertise-grid');
+  const tabs = [...grid.querySelectorAll('.tab')];
+  const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
+  const select = tabset(tabs, panels);
+  tabs.forEach((tab, i) => tab.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') select(i); }));
+  grid.querySelector('.tabs').hidden = false;
+  grid.classList.add('live');
+  select(0);
+
+  // Planning board: each note moves from Plan to Build to Ship, then starts again.
+  const columns = ['Plan', 'Build', 'Ship'];
+  const notes = [...grid.querySelectorAll('.note')].map((node) => ({ node, name: node.dataset.note, col: Number(node.dataset.col) }));
+  let order = notes.slice();
+  const arrange = () => {
+    const filled = [0, 0, 0];
+    order.forEach((n) => {
+      n.node.style.transform = `translate(${22 + n.col * 138}px, ${50 + filled[n.col] * 50}px)`;
+      filled[n.col] += 1;
+      n.node.setAttribute('aria-label', `${n.name}, in ${columns[n.col]}. Move to ${columns[(n.col + 1) % 3]}`);
+    });
+  };
+  const advance = (n) => {
+    n.col = (n.col + 1) % 3;
+    order = order.filter((other) => other !== n).concat(n);
+    arrange();
+  };
+  notes.forEach((n) => {
+    n.node.setAttribute('role', 'button');
+    n.node.setAttribute('tabindex', '0');
+    n.node.addEventListener('click', () => advance(n));
+    n.node.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      advance(n);
+    });
+  });
+  arrange();
+  grid.querySelector('.board-hint').hidden = false;
+})();
+
 /* Project systems: draw the connections, then play or choose a step. */
 document.querySelectorAll('[data-system]').forEach((system) => {
   const lanes = system.querySelector('.lanes');
@@ -189,6 +244,10 @@ document.querySelectorAll('[data-system]').forEach((system) => {
   const steps = [...system.querySelectorAll('[data-on]')];
   const sets = steps.map((s) => s.dataset.on.split(' '));
   const play = system.querySelector('.play');
+  const trace = system.querySelector('.trace');
+  const caption = el('p', { className: 'step-now' });
+  trace.append(caption);
+  trace.classList.add('live');
 
   const NS = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(NS, 'svg');
@@ -227,7 +286,8 @@ document.querySelectorAll('[data-system]').forEach((system) => {
   new ResizeObserver(draw).observe(lanes);
 
   const buttons = steps.map((step) => {
-    const button = el('button', { type: 'button', textContent: step.textContent });
+    const button = el('button', { type: 'button' });
+    button.setAttribute('aria-label', step.textContent);
     step.replaceChildren(button);
     return button;
   });
@@ -238,37 +298,98 @@ document.querySelectorAll('[data-system]').forEach((system) => {
     const reach = now.concat(sets[index - 1] || []);
     Object.entries(nodes).forEach(([id, n]) => n.classList.toggle('on', now.includes(id)));
     edges.forEach((e) => e.flow.classList.toggle('on', now.includes(e.to) && reach.includes(e.from)));
-    buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === index)));
+    buttons.forEach((b, i) => {
+      b.setAttribute('aria-pressed', String(i === index));
+      b.classList.toggle('done', i < index);
+    });
+    caption.textContent = buttons[index].getAttribute('aria-label');
   };
 
   let timer = 0;
-  const stop = () => { clearInterval(timer); timer = 0; play.textContent = 'Play'; };
+  const stop = () => { clearInterval(timer); timer = 0; play.textContent = 'Play'; trace.classList.remove('playing'); };
   const start = () => {
     clearInterval(timer);
+    trace.classList.add('playing');
     select(0);
     play.textContent = 'Pause';
-    timer = setInterval(() => {
-      select(current + 1);
-      if (current === steps.length - 1) stop();
-    }, 1900);
+    timer = setInterval(() => (current === steps.length - 1 ? stop() : select(current + 1)), 2200);
   };
   buttons.forEach((b, i) => b.addEventListener('click', () => { stop(); select(i); }));
   play.hidden = false;
   play.addEventListener('click', () => (timer ? stop() : start()));
   select(0);
 
-  // Plays once when it comes into view, unless the visitor has already used it.
-  if (!calm.matches) {
-    let touched = false;
-    system.addEventListener('click', () => { touched = true; });
-    const seen = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      seen.disconnect();
-      if (!touched) start();
-    }, { threshold: 0.55 });
-    seen.observe(lanes);
-  }
+  // Clicking a part of the diagram jumps to the first step that uses it.
+  Object.entries(nodes).forEach(([id, node]) => {
+    const step = sets.findIndex((set) => set.includes(id));
+    if (step < 0) return;
+    node.classList.add('can');
+    node.addEventListener('click', () => { stop(); select(step); });
+  });
+
+  // The project viewer says when this diagram is on show.
+  const project = system.closest('.project');
+  project.addEventListener('work:show', () => (calm.matches ? select(0) : start()));
+  project.addEventListener('work:hide', stop);
 });
+
+/* Work: one project at a time, chosen by name, with Next, or from a link elsewhere on the page. */
+(() => {
+  const works = document.getElementById('works');
+  const picker = works.querySelector('.picker');
+  const stage = works.querySelector('.works-stage');
+  const tabs = [...picker.children];
+  const projects = [...works.querySelectorAll('.project')];
+  const next = document.getElementById('next-work');
+  const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
+  let current = 0;
+  let ready = false;
+
+  // The first diagram plays once when it is reached, unless the visitor got there first.
+  const seen = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    seen.disconnect();
+    projects[current].dispatchEvent(new Event('work:show'));
+  }, { threshold: 0.35 });
+  stage.addEventListener('click', () => seen.disconnect());
+
+  const select = tabset(tabs, projects, (index) => {
+    const after = tabs[(index + 1) % tabs.length].textContent;
+    next.innerHTML = `<span>Next: ${after}</span>${arrow}`;
+    if (ready && index !== current) {
+      seen.disconnect();
+      projects[current].dispatchEvent(new Event('work:hide'));
+      projects[index].dispatchEvent(new Event('work:show'));
+    }
+    current = index;
+  });
+
+  next.addEventListener('click', () => {
+    select((current + 1) % tabs.length);
+    if (picker.getBoundingClientRect().top < 0) projects[current].scrollIntoView();
+  });
+
+  // Opening the details on one project keeps them open while comparing others.
+  const more = [...works.querySelectorAll('.more')];
+  more.forEach((d) => d.addEventListener('toggle', () => more.forEach((other) => { other.open = d.open; })));
+
+  const fromHash = (hash) => {
+    const index = projects.findIndex((p) => `#${p.id}` === hash);
+    if (index >= 0) select(index);
+  };
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link) fromHash(link.hash);
+  });
+  addEventListener('hashchange', () => fromHash(location.hash));
+
+  picker.hidden = next.hidden = false;
+  works.classList.add('live');
+  select(0);
+  fromHash(location.hash);
+  ready = true;
+  seen.observe(stage);
+})();
 
 /* Technology finder: which projects used it, taken from each project's list. */
 (() => {
