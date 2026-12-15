@@ -180,8 +180,8 @@ const tabset = (tabs, panels, changed = () => {}) => {
 /* Navigation: mark the section being read. */
 (() => {
   const links = [...document.querySelectorAll('nav a[href^="#"]')];
-  // Contact is included so no link stays marked once the reader gets there.
-  const sections = [...links.map((a) => document.querySelector(a.hash)), document.getElementById('contact')];
+  // The article and contact are included so no link stays marked once the reader gets there.
+  const sections = [...links.map((a) => document.querySelector(a.hash)), document.getElementById('writing'), document.getElementById('contact')];
   const update = () => {
     const line = innerHeight * 0.4;
     let current = -1;
